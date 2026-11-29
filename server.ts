@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'fs';
 import http from 'http';
 import path from 'path';
 import { Server as SocketIOServer } from 'socket.io';
@@ -60,10 +61,22 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.resolve(process.cwd(), 'dist');
-    app.use(express.static(distPath));
-    app.get('*', (_req, res) => {
-      res.sendFile(path.join(distPath, 'index.html'));
-    });
+    const indexPath = path.join(distPath, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      app.use(express.static(distPath));
+      app.get('*', (_req, res) => {
+        res.sendFile(indexPath);
+      });
+    } else {
+      // If deployed as standalone API/WebSocket backend without dist/
+      app.get('/', (_req, res) => {
+        res.json({
+          status: 'ok',
+          service: 'Producto Imposible Backend API & WebSockets',
+          rooms: roomStore.all().length,
+        });
+      });
+    }
   }
 
   const port = Number(process.env.PORT || 3000);
