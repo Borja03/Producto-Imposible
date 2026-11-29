@@ -29,6 +29,9 @@ interface Attachment {
 type Ack = Record<string, unknown>;
 const err = (error: string): Ack => ({ ok: false, error });
 
+// Una sala sin actividad durante este tiempo se borra por completo (ver política de privacidad)
+const ROOM_TTL_MS = 1000 * 60 * 60 * 12;
+
 export class Room extends DurableObject<unknown> {
   private room: RoomState | null = null;
   // Imágenes ya guardadas en disco (clave -> dataURL), para escribir solo las que cambian
@@ -97,13 +100,23 @@ export class Room extends DurableObject<unknown> {
     const stale = [...this.savedImgs.keys()].filter((k) => !imgs.has(k));
     if (stale.length) await this.ctx.storage.delete(stale);
     this.savedImgs = imgs;
+    // Sin temporizador de fase, la alarma queda para el borrado por inactividad
+    if (!room.phaseEndsAt) await this.ctx.storage.setAlarm(room.updatedAt + ROOM_TTL_MS);
+  }
+
+  private async purge(): Promise<void> {
+    await this.ctx.storage.deleteAlarm();
+    await this.ctx.storage.deleteAll();
+    this.room = null;
+    this.savedImgs.clear();
+    for (const ws of this.ctx.getWebSockets()) ws.close(1000, "Sala caducada");
   }
 
   // ---------- temporizador de fase (alarma) ----------
   private async schedule(): Promise<void> {
     const at = this.room?.phaseEndsAt;
     if (at) await this.ctx.storage.setAlarm(Math.max(Date.now() + 250, at));
-    else await this.ctx.storage.deleteAlarm();
+    else if (this.room) await this.ctx.storage.setAlarm(this.room.updatedAt + ROOM_TTL_MS);
   }
 
   /** Guarda, reprograma la alarma y envía el estado a todos. */
@@ -115,7 +128,15 @@ export class Room extends DurableObject<unknown> {
 
   async alarm(): Promise<void> {
     const room = this.room;
-    if (!room || !room.phaseEndsAt) return;
+    if (!room) return;
+    if (Date.now() >= room.updatedAt + ROOM_TTL_MS) {
+      await this.purge();
+      return;
+    }
+    if (!room.phaseEndsAt) {
+      await this.schedule();
+      return;
+    }
     if (Date.now() + 100 < room.phaseEndsAt) {
       await this.schedule();
       return;

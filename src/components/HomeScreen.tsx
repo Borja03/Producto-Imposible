@@ -170,6 +170,19 @@ export function HomeScreen({
                 </span>
                 <ArrowRight className="h-5 w-5 shrink-0" />
               </button>
+
+              <p className="text-xs text-[#52525B] leading-relaxed">
+                Al crear o unirte a una sala aceptas las{' '}
+                <a href="/?legal=condiciones" target="_blank" className="underline">
+                  condiciones de uso
+                </a>
+                . Tu nombre y tus creaciones los verán los demás jugadores; no incluyas datos
+                personales reales.{' '}
+                <a href="/?legal=privacidad" target="_blank" className="underline">
+                  Privacidad
+                </a>
+                .
+              </p>
             </form>
           </div>
 

@@ -1,56 +1,64 @@
 # Producto Imposible
 
-Juego multijugador party game en tiempo real para inventar productos absurdos, diseñar carteles publicitarios con editor HTML5 Canvas, defenderlos en directo e invertir dinero ficticio.
+Juego multijugador de fiesta, en tiempo real, para inventar productos absurdos, diseñar sus carteles publicitarios, defenderlos en directo e invertir dinero ficticio. Sin registro ni descargas.
 
-## Arquitectura y estructura de carpetas
+## Cómo se juega
 
-- `server.ts`: Punto de entrada del servidor Node.js + Express + Socket.IO (y Vite en desarrollo).
-- `server/`
-  - `types.ts`: Modelos autoritativos del juego y DTOs saneados por fase/jugador.
-  - `store.ts`: Persistencia en disco (`data/rooms.json`) con escritura atómica y limpieza por TTL.
-  - `gameEngine.ts`: Lógica pura de rondas, sorteos 1-a-1 sin exclusiones, validación de inversiones y ocultamiento estricto de información privada.
-  - `socketHandlers.ts`: Gestión de salas, reconexión por token, temporizadores sincronizados y eventos Socket.IO.
-- `src/`
-  - `types/game.ts`: Tipos compartidos en cliente.
-  - `lib/socket.ts`: Cliente Socket.IO (`VITE_SOCKET_URL`) y gestión de sesión por pestaña (`sessionStorage`).
-  - `lib/sound.ts`: Efectos de sonido sintetizados mediante Web Audio API.
-  - `components/`: Vistas modulares para cada fase (`HomeScreen`, `LobbyScreen`, `WriteProblemPhase`, `WriteRestrictionPhase`, `PosterEditorPhase`, `PresentationPhase`, `InvestorPhase`, `RoundResultsPhase`, `FinalResultsPhase`).
+1. Una persona crea una sala y comparte el código (hasta 12 jugadores).
+2. Cada jugador escribe un problema absurdo.
+3. Cada jugador añade una restricción a uno de los problemas.
+4. A cada uno le toca una combinación y diseña el cartel de un producto que la resuelva.
+5. Todos presentan su invento.
+6. Cada jugador reparte su presupuesto ficticio entre los productos de los demás.
 
-## Instalación y ejecución
+El administrador de la sala configura las rondas, los tiempos y el presupuesto.
 
-### 1. Instalar dependencias
+## Tecnología
+
+- **Cliente:** React, Vite, Tailwind CSS y HTML5 Canvas.
+- **Servidor:** Cloudflare Workers con un Durable Object por sala.
+- **Comunicación:** WebSocket nativo en `/ws/<código-de-sala>`.
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `worker/index.ts` | Salas, conexiones, temporizadores, persistencia y caducidad |
+| `server/gameEngine.ts` | Lógica de las rondas y validaciones |
+| `server/types.ts` | Modelos del juego |
+| `src/components/` | Pantallas de cada fase |
+| `src/lib/` | Conexión con el servidor y sonido |
+| `src/types/game.ts` | Tipos del cliente |
+| `src/legal/` | Textos legales |
+| `wrangler.jsonc` | Configuración de Cloudflare |
+
+## Desarrollo
+
+Necesitas Node.js 22.12 o superior.
 
 ```bash
 npm install
+npm run build
+npx wrangler dev
 ```
 
-### 2. Configurar variables de entorno
+Abre la dirección que muestre Wrangler (por defecto, `http://localhost:8787`). Después de cambiar el cliente, vuelve a ejecutar `npm run build`.
 
-Copia `.env.example` a `.env` y ajusta las variables si despliegas frontend y backend por separado:
+Para comprobar los tipos del cliente: `npm run lint` (no incluye `worker/`).
 
-```env
-PORT=3000
-CORS_ORIGIN=""
-VITE_SOCKET_URL=""
-DATA_DIR=""
-```
-
-### 3. Ejecutar en desarrollo (frontend + backend juntos)
-
-```bash
-npm run dev
-```
-
-Abre `http://localhost:3000`.
-
-### 4. Compilar y ejecutar en producción
+## Despliegue
 
 ```bash
 npm run build
-NODE_ENV=production npx tsx server.ts
+npx wrangler deploy
 ```
 
-### Despliegue separado (Frontend y Backend)
+La primera vez, Wrangler te pedirá iniciar sesión en Cloudflare.
 
-- **Backend** (Render, Railway, Fly.io, VPS): configura `PORT` y `CORS_ORIGIN=https://tu-frontend.com`, y ejecuta `NODE_ENV=production npx tsx server.ts`.
-- **Frontend** (Vercel, Netlify, Cloudflare Pages): configura `VITE_SOCKET_URL=https://tu-backend.com`, ejecuta `npm run build` y publica la carpeta `dist/`.
+Si publicas el cliente en un dominio distinto del Worker, define `VITE_SOCKET_URL=https://tu-worker` al compilar.
+
+## Privacidad y textos legales
+
+- Antes de publicar, rellena tus datos en `src/legal/config.ts`.
+- Las salas se borran tras 12 horas sin actividad. Si cambias el plazo, actualiza `ROOM_TTL_MS` en `worker/index.ts` y `horasConservacion` en `src/legal/config.ts`.
+- Si añades analítica, cuentas, publicidad, pagos u otros servicios externos, revisa los textos legales.

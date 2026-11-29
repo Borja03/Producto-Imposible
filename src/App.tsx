@@ -18,6 +18,7 @@ import {
   loadSession,
   saveSession,
 } from './lib/socket';
+import { LEGAL_DOCS, LegalModal, type LegalDoc } from './legal/LegalModal';
 import { sfx } from './lib/sound';
 import type { ClientRoomState, GameConfig, GamePhase } from './types/game';
 
@@ -29,6 +30,12 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [muted, setMuted] = useState(() => sfx.isMuted());
+  // Permite enlazar un texto legal directamente: /?legal=privacidad
+  const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(() => {
+    const wanted = new URLSearchParams(window.location.search).get('legal');
+    return LEGAL_DOCS.find((d) => d.id === wanted)?.id ?? null;
+  });
+  const closeLegal = useCallback(() => setLegalDoc(null), []);
 
   const prevPhaseRef = useRef<GamePhase | null>(null);
 
@@ -334,7 +341,21 @@ export default function App() {
 
       <div className="flex-1">{renderPhase()}</div>
 
+      <footer className="flex flex-wrap justify-center gap-x-4 gap-y-2 border-t-2 border-[#18181B] px-4 py-4 text-xs font-semibold text-[#52525B]">
+        {LEGAL_DOCS.map((d) => (
+          <button
+            key={d.id}
+            type="button"
+            onClick={() => setLegalDoc(d.id)}
+            className="cursor-pointer underline underline-offset-2 hover:text-[#E11D48]"
+          >
+            {d.label}
+          </button>
+        ))}
+      </footer>
+
       <RulesModal open={rulesOpen} onClose={() => setRulesOpen(false)} />
+      <LegalModal doc={legalDoc} onSelect={setLegalDoc} onClose={closeLegal} />
     </div>
   );
 }
