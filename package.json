@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite build && wrangler dev",
+    "dev": "tsx server.ts",
+    "start": "NODE_ENV=production tsx server.ts",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
@@ -12,11 +13,16 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^5.0.6",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.1.1",
+    "express": "^5.3.0",
     "lucide-react": "^0.546.0",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
-    "vite": "^8.3.0"
+    "tsx": "^4.23.15",
+    "vite": "^8.3.0",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
@@ -24,11 +30,9 @@
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "wrangler": "^4.169.1"
+    "typescript": "^7.0.2"
   },
   "allowScripts": {
-    "workerd@1.20261127.1": true,
     "esbuild@0.28.2": true
   }
 }

@@ -96,32 +96,32 @@ export function InvestorPhase({
       />
 
       {/* TV Game Show Budget Ledger */}
-      <section className="rounded-2xl border-2 border-[#18181B] bg-[#18181B] p-5 sm:p-6 text-white studio-shadow">
+      <section className="rounded-2xl border-4 border-[#ffe600] bg-[#16033a]/95 p-5 sm:p-6 text-white tele-tv-shadow">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-6 sm:gap-10">
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9d2e3]">
                 Presupuesto inicial
               </p>
-              <p className="font-mono text-2xl font-bold tabular-nums text-white sm:text-3xl">
+              <p className="font-display text-3xl sm:text-4xl tabular-nums text-white">
                 {formatMoney(budget)}
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9d2e3]">
                 Invertido
               </p>
-              <p className="font-mono text-2xl font-bold tabular-nums text-[#F59E0B] sm:text-3xl">
+              <p className="font-display text-3xl sm:text-4xl tabular-nums text-[#ffe600]">
                 {formatMoney(totalAllocated)}
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#A1A1AA]">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9d2e3]">
                 Por asignar
               </p>
               <p
-                className={`font-mono text-2xl font-bold tabular-nums sm:text-3xl ${
-                  isExact ? 'text-[#2DD4BF]' : 'text-[#FB7185]'
+                className={`font-display text-3xl sm:text-4xl tabular-nums ${
+                  isExact ? 'text-[#2dd4bf]' : 'text-[#ff5268]'
                 }`}
               >
                 {formatMoney(remaining)}
@@ -134,7 +134,7 @@ export function InvestorPhase({
               <button
                 type="button"
                 onClick={resetAll}
-                className="inline-flex h-11 items-center gap-1.5 rounded-xl border-2 border-white/30 bg-white/10 px-4 text-sm font-bold text-white hover:bg-white/20 cursor-pointer whitespace-nowrap"
+                className="tele-btn tele-btn-chrome inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-extrabold cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="h-4 w-4" />
                 <span>Reiniciar</span>
@@ -143,17 +143,17 @@ export function InvestorPhase({
                 <button
                   type="submit"
                   disabled={!isExact}
-                  className="studio-btn inline-flex h-12 items-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#0D9488] px-6 text-base font-extrabold text-white disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+                  className="tele-btn tele-btn-gold tele-shine-overlay inline-flex h-13 items-center gap-2 rounded-full px-7 font-display text-xl tracking-wide uppercase disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
                 >
                   <Banknote className="h-5 w-5" />
-                  <span>Confirmar inversiones</span>
+                  <span>CONFIRMAR INVERSIONES</span>
                 </button>
               </form>
             </div>
           ) : (
-            <div className="inline-flex items-center gap-2 rounded-xl border-2 border-[#2DD4BF] bg-[#0D9488]/20 px-4 py-3 text-sm font-bold text-[#99F6E4]">
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#2dd4bf] bg-[#0d9488]/30 px-5 py-2.5 text-sm font-extrabold text-[#99f6e4]">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
-              <span>Inversión confirmada en secreto</span>
+              <span>¡Pedido confirmado en secreto!</span>
             </div>
           )}
         </div>
@@ -162,7 +162,7 @@ export function InvestorPhase({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border-2 border-[#E11D48] bg-[#FFF1F2] px-4 py-3 text-sm font-semibold text-[#9F1239]"
+          className="rounded-xl border-2 border-[#ffe600] bg-[#c80018] px-4 py-3 text-sm font-bold text-white"
         >
           {error}
         </div>
@@ -176,7 +176,7 @@ export function InvestorPhase({
           return (
             <div
               key={product.designerId}
-              className="flex flex-col justify-between gap-4 rounded-2xl border-2 border-[#18181B] bg-white p-4 studio-shadow"
+              className="flex flex-col justify-between gap-4 rounded-2xl border-4 border-[#c9d2e3] tele-card-panel p-4 tele-tv-shadow-sm"
             >
               <PosterCard
                 title={product.title}
@@ -188,16 +188,16 @@ export function InvestorPhase({
               />
 
               {isMine ? (
-                <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#71717A] bg-[#FAF6EC] px-4 py-3.5 text-sm font-bold text-[#52525B]">
+                <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#0a2f8f]/50 bg-white/80 px-4 py-3.5 text-sm font-extrabold text-[#0a2f8f]">
                   <Lock className="h-4 w-4 shrink-0" />
                   <span>Tu producto (inversión bloqueada)</span>
                 </div>
               ) : (
-                <div className="space-y-3 rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] p-3.5">
+                <div className="space-y-3 rounded-xl border-[3px] border-[#04134a] bg-white p-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <label
                       htmlFor={`invest-${product.designerId}`}
-                      className="text-xs font-extrabold uppercase tracking-wider text-[#18181B]"
+                      className="text-xs font-extrabold uppercase tracking-wider text-[#04134a]"
                     >
                       Tu inversión
                     </label>
@@ -211,9 +211,9 @@ export function InvestorPhase({
                         disabled={confirmed}
                         value={amount}
                         onChange={(e) => setProductAmount(product.designerId, Number(e.target.value))}
-                        className="h-10 w-28 rounded-lg border-2 border-[#18181B] bg-white px-2.5 text-right font-mono text-base font-bold tabular-nums text-[#18181B] focus:outline-none focus:ring-2 focus:ring-[#0D9488] disabled:opacity-70"
+                        className="h-10 w-28 rounded-lg border-2 border-[#0a2f8f] bg-[#f8fafc] px-2.5 text-right font-mono text-base font-extrabold tabular-nums text-[#04134a] focus:outline-none focus:ring-2 focus:ring-[#c80018] disabled:opacity-70"
                       />
-                      <span className="font-mono text-sm font-bold text-[#18181B]">€</span>
+                      <span className="font-mono text-sm font-extrabold text-[#04134a]">€</span>
                     </div>
                   </div>
 
@@ -223,7 +223,7 @@ export function InvestorPhase({
                         type="button"
                         disabled={remaining < 50}
                         onClick={() => addDelta(product.designerId, 50)}
-                        className="h-9 rounded-lg border border-[#18181B] bg-white text-xs font-bold text-[#18181B] hover:bg-[#F59E0B] disabled:opacity-40 cursor-pointer"
+                        className="h-9 rounded-lg border-2 border-[#04134a] bg-[#dfe6f5] text-xs font-extrabold text-[#04134a] hover:bg-[#ffe600] disabled:opacity-40 cursor-pointer"
                       >
                         +50
                       </button>
@@ -231,7 +231,7 @@ export function InvestorPhase({
                         type="button"
                         disabled={remaining < 100}
                         onClick={() => addDelta(product.designerId, 100)}
-                        className="h-9 rounded-lg border border-[#18181B] bg-white text-xs font-bold text-[#18181B] hover:bg-[#F59E0B] disabled:opacity-40 cursor-pointer"
+                        className="h-9 rounded-lg border-2 border-[#04134a] bg-[#dfe6f5] text-xs font-extrabold text-[#04134a] hover:bg-[#ffe600] disabled:opacity-40 cursor-pointer"
                       >
                         +100
                       </button>
@@ -239,7 +239,7 @@ export function InvestorPhase({
                         type="button"
                         disabled={remaining <= 0}
                         onClick={() => allocateAllRemaining(product.designerId)}
-                        className="h-9 rounded-lg border border-[#18181B] bg-[#0D9488] text-xs font-bold text-white hover:bg-[#0F766E] disabled:opacity-40 cursor-pointer"
+                        className="h-9 rounded-lg border-2 border-[#04134a] bg-[#0d9488] text-xs font-extrabold text-white hover:bg-[#0f766e] disabled:opacity-40 cursor-pointer"
                       >
                         Todo
                       </button>
@@ -250,7 +250,7 @@ export function InvestorPhase({
                           sfx.playClick();
                           setProductAmount(product.designerId, 0);
                         }}
-                        className="h-9 rounded-lg border border-[#18181B] bg-white text-xs font-bold text-[#E11D48] hover:bg-[#FFF1F2] disabled:opacity-40 cursor-pointer"
+                        className="h-9 rounded-lg border-2 border-[#04134a] bg-white text-xs font-extrabold text-[#c80018] hover:bg-[#fff1f2] disabled:opacity-40 cursor-pointer"
                       >
                         Cero
                       </button>

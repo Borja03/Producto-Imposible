@@ -40,65 +40,78 @@ export function PresentationPhase({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border-2 border-[#E11D48] bg-[#FFF1F2] px-4 py-3 text-sm font-semibold text-[#9F1239]"
+          className="rounded-xl border-2 border-[#ffe600] bg-[#c80018] px-4 py-3 text-sm font-bold text-white"
         >
           {error}
         </div>
       )}
 
-      <section className="rounded-2xl border-2 border-[#18181B] bg-[#18181B] p-5 sm:p-8 text-white studio-shadow">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-white/15 pb-5 mb-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-white bg-[#E11D48] text-white shrink-0">
-              <Mic className="h-6 w-6" />
+      {/* Live Infomercial Stage inspired by Reference Page 2 */}
+      <section className="rounded-2xl border-4 border-[#ffe600] bg-[#16033a]/85 p-5 sm:p-8 text-white tele-tv-shadow">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          {/* Left: Featured Product TV Screen */}
+          <div className="lg:col-span-7">
+            {currentPoster && (
+              <PosterCard
+                key={currentPoster.designerId}
+                title={currentPoster.title}
+                slogan={currentPoster.slogan}
+                description={currentPoster.description}
+                imageData={currentPoster.imageData}
+                designerName={currentPoster.designerName}
+                highlight
+              />
+            )}
+          </div>
+
+          {/* Right: Live Infomercial Callouts & Controls */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <div className="bg-[#c80018] px-5 py-3 text-center font-display text-2xl sm:text-3xl uppercase tracking-wide text-white shadow-lg animate-tele-ribbon">
+              ¡PERO ESPERA, AÚN HAY MÁS!
             </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">
-                En el escenario ahora mismo
-              </p>
-              <h2 className="font-display text-2xl font-extrabold text-white sm:text-3xl">
+
+            <div className="rounded-2xl border-4 border-[#ffe600] bg-[#04134a] p-5 text-center space-y-2 shadow-lg">
+              <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#ffe600]">
+                <Mic className="h-4 w-4 text-[#c80018]" />
+                <span>EN EL ESCENARIO AHORA MISMO</span>
+              </div>
+              <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#ffe600] tele-title-shadow-sm animate-tele-slam">
                 {pres.currentPresenterName}
-                {isPresenter ? ' (Tu turno)' : ''}
               </h2>
+              {isPresenter && (
+                <span className="inline-block rounded-full bg-[#c80018] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
+                  ¡ES TU TURNO EN DIRECTO!
+                </span>
+              )}
+              <p className="pt-1 text-sm font-bold text-[#dfe6f5]">
+                Defiende este invento como si tu vida dependiera de ello. ¡Luego toca invertir!
+              </p>
             </div>
-          </div>
 
-          {canAdvance && (
-            <button
-              type="button"
-              onClick={() => {
-                sfx.playClick();
-                onNextPresentation();
-              }}
-              className="studio-btn inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#F59E0B] px-5 text-sm font-extrabold text-[#18181B] cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>{isLast ? 'Terminar e ir a invertir' : 'Siguiente producto'}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          )}
+            {canAdvance && (
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.playClick();
+                  onNextPresentation();
+                }}
+                className="tele-btn tele-btn-gold tele-shine-overlay inline-flex h-16 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-2xl tracking-wide uppercase cursor-pointer whitespace-nowrap"
+              >
+                <span>{isLast ? 'TERMINAR E IR A INVERTIR' : 'SIGUIENTE PRODUCTO'}</span>
+                <ArrowRight className="h-6 w-6 shrink-0" />
+              </button>
+            )}
+          </div>
         </div>
-
-        {currentPoster && (
-          <div className="mx-auto max-w-xl">
-            <PosterCard
-              title={currentPoster.title}
-              slogan={currentPoster.slogan}
-              description={currentPoster.description}
-              imageData={currentPoster.imageData}
-              designerName={currentPoster.designerName}
-              highlight
-            />
-          </div>
-        )}
       </section>
 
       {previousPosters.length > 0 && (
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="font-display text-xl font-extrabold text-[#18181B]">
+          <div className="flex items-center justify-between border-b-2 border-[#ffe600]/40 pb-2">
+            <h3 className="font-display text-2xl uppercase tracking-wide text-[#ffe600] tele-title-shadow-sm">
               Productos ya presentados en esta ronda
             </h3>
-            <span className="font-mono text-xs font-bold text-[#52525B]">
+            <span className="rounded-full bg-[#04134a] border border-[#ffe600] px-3 py-1 font-mono text-xs font-bold text-[#ffe600]">
               {previousPosters.length} vistos
             </span>
           </div>

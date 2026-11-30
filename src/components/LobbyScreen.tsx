@@ -51,31 +51,31 @@ export function LobbyScreen({
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
-      <section className="rounded-2xl border-2 border-[#18181B] bg-[#F59E0B] p-6 studio-shadow">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <section className="rounded-2xl border-4 border-[#ffe600] bg-[#04134a]/95 p-6 tele-tv-shadow animate-tele-wipe">
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#18181B]">
-              Sala de espera · Comparte el código para invitar
-            </p>
-            <div className="mt-1 flex flex-wrap items-center gap-4">
-              <span className="font-mono text-4xl font-bold tracking-widest text-[#18181B] sm:text-5xl">
+            <div className="inline-block bg-[#c80018] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white animate-tele-ribbon mb-2">
+              SALA DE ESPERA · ¡INVITA A TUS CONCURSANTES!
+            </div>
+            <div className="flex flex-wrap items-center gap-4">
+              <span className="font-display text-5xl sm:text-6xl tracking-widest text-[#ffe600] tele-title-shadow-sm">
                 {roomState.code}
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={copyCode}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#18181B] bg-white px-3.5 text-sm font-bold text-[#18181B] hover:bg-[#FAF6EC] whitespace-nowrap cursor-pointer"
+                  className="tele-btn tele-btn-chrome inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold whitespace-nowrap cursor-pointer"
                 >
-                  {copiedCode ? <Check className="h-4 w-4 text-[#0D9488]" /> : <Copy className="h-4 w-4" />}
+                  {copiedCode ? <Check className="h-4 w-4 text-[#0d9488]" /> : <Copy className="h-4 w-4" />}
                   <span>{copiedCode ? 'Copiado' : 'Copiar código'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={copyInviteLink}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#18181B] bg-white px-3.5 text-sm font-bold text-[#18181B] hover:bg-[#FAF6EC] whitespace-nowrap cursor-pointer"
+                  className="tele-btn tele-btn-chrome inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-sm font-bold whitespace-nowrap cursor-pointer"
                 >
-                  {copiedLink ? <Check className="h-4 w-4 text-[#0D9488]" /> : <Share2 className="h-4 w-4" />}
+                  {copiedLink ? <Check className="h-4 w-4 text-[#0d9488]" /> : <Share2 className="h-4 w-4" />}
                   <span>{copiedLink ? 'Enlace copiado' : 'Copiar enlace'}</span>
                 </button>
               </div>
@@ -83,7 +83,7 @@ export function LobbyScreen({
           </div>
 
           {isAdmin ? (
-            <div className="flex flex-col items-start md:items-end gap-1.5">
+            <div className="flex flex-col items-start md:items-end gap-2">
               <button
                 type="button"
                 disabled={!canStart}
@@ -91,20 +91,20 @@ export function LobbyScreen({
                   sfx.playPhaseChange();
                   onStartGame();
                 }}
-                className="studio-btn inline-flex h-13 items-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#E11D48] px-6 text-base font-extrabold text-white studio-shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+                className="tele-btn tele-btn-red tele-shine-overlay inline-flex h-14 items-center gap-2 rounded-full px-8 font-display text-2xl tracking-wide uppercase disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
               >
                 <Play className="h-5 w-5 fill-current" />
-                <span>Empezar partida</span>
+                <span>EMPEZAR PARTIDA</span>
               </button>
               {!canStart && (
-                <span className="text-xs font-bold text-[#18181B]">
+                <span className="rounded bg-[#ffe600] px-2.5 py-0.5 text-xs font-extrabold text-[#04134a]">
                   Faltan {cfg.minPlayers - connectedCount} jugador(es) conectado(s) (mínimo {cfg.minPlayers})
                 </span>
               )}
             </div>
           ) : (
-            <div className="rounded-xl border-2 border-[#18181B] bg-white px-4 py-3 text-sm font-bold text-[#18181B]">
-              Esperando a que el administrador inicie la partida...
+            <div className="rounded-xl border-2 border-[#ffe600] bg-white/10 px-4 py-3 text-sm font-bold text-[#ffe600]">
+              Esperando a que el administrador inicie la emisión...
             </div>
           )}
         </div>
@@ -113,20 +113,20 @@ export function LobbyScreen({
       {error && (
         <div
           role="alert"
-          className="rounded-xl border-2 border-[#E11D48] bg-[#FFF1F2] px-4 py-3 text-sm font-semibold text-[#9F1239]"
+          className="rounded-xl border-2 border-[#ffe600] bg-[#c80018] px-4 py-3 text-sm font-bold text-white"
         >
           {error}
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="lg:col-span-5 rounded-2xl border-2 border-[#18181B] bg-white p-6 studio-shadow">
-          <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-            <h2 className="font-display text-xl font-extrabold text-[#18181B] flex items-center gap-2">
-              <Users className="h-5 w-5 text-[#0D9488]" />
+        <section className="lg:col-span-5 rounded-2xl border-4 border-[#c9d2e3] tele-card-panel p-6 tele-tv-shadow">
+          <div className="flex items-center justify-between border-b-2 border-[#0a2f8f]/20 pb-3">
+            <h2 className="font-display text-2xl uppercase text-[#04134a] flex items-center gap-2">
+              <Users className="h-5 w-5 text-[#c80018]" />
               <span>Jugadores en sala</span>
             </h2>
-            <span className="font-mono text-sm font-bold tabular-nums text-[#52525B]">
+            <span className="rounded-full bg-[#04134a] px-3 py-1 font-mono text-xs font-extrabold tabular-nums text-[#ffe600]">
               {connectedCount} / 12
             </span>
           </div>
@@ -135,18 +135,20 @@ export function LobbyScreen({
             {roomState.players.map((p) => (
               <li
                 key={p.id}
-                className="flex items-center justify-between rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] px-4 py-3"
+                className="flex items-center justify-between rounded-xl border-2 border-[#0a2f8f]/35 bg-white px-4 py-3 shadow-sm"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  {p.isAdmin && <Crown className="h-4 w-4 text-[#F59E0B] shrink-0" />}
-                  <span className="font-bold text-[#18181B] truncate">
+                  {p.isAdmin && <Crown className="h-4 w-4 text-[#d97706] shrink-0" />}
+                  <span className="font-bold text-[#04134a] truncate">
                     {p.name}
                     {p.id === roomState.me.id ? ' (Tú)' : ''}
                   </span>
                 </div>
                 <span
-                  className={`text-xs font-bold whitespace-nowrap ${
-                    p.connected ? 'text-[#0D9488]' : 'text-[#E11D48]'
+                  className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase whitespace-nowrap ${
+                    p.connected
+                      ? 'bg-[#e6fffa] text-[#065f46] border border-[#0d9488]'
+                      : 'bg-[#fff1f2] text-[#9f1239] border border-[#c80018]'
                   }`}
                 >
                   {p.connected ? (p.isAdmin ? 'Admin · Listo' : 'Conectado') : 'Desconectado'}
@@ -156,13 +158,13 @@ export function LobbyScreen({
           </ul>
         </section>
 
-        <section className="lg:col-span-7 rounded-2xl border-2 border-[#18181B] bg-white p-6 studio-shadow">
-          <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-            <h2 className="font-display text-xl font-extrabold text-[#18181B] flex items-center gap-2">
-              <Settings className="h-5 w-5 text-[#E11D48]" />
+        <section className="lg:col-span-7 rounded-2xl border-4 border-[#c9d2e3] tele-card-panel p-6 tele-tv-shadow">
+          <div className="flex items-center justify-between border-b-2 border-[#0a2f8f]/20 pb-3">
+            <h2 className="font-display text-2xl uppercase text-[#04134a] flex items-center gap-2">
+              <Settings className="h-5 w-5 text-[#c80018]" />
               <span>Configuración del programa</span>
             </h2>
-            <span className="text-xs font-semibold text-[#52525B]">
+            <span className="rounded bg-[#04134a] px-2.5 py-1 text-xs font-bold text-[#ffe600]">
               {isAdmin ? 'Editable por el administrador' : 'Solo lectura'}
             </span>
           </div>
@@ -306,7 +308,7 @@ interface ConfigFieldProps {
 function ConfigField({ label, value, disabled, options, onChange }: ConfigFieldProps) {
   return (
     <div>
-      <label className="block text-xs font-bold uppercase tracking-wide text-[#52525B] mb-1.5">
+      <label className="block text-xs font-extrabold uppercase tracking-wide text-[#0a2f8f] mb-1.5">
         {label}
       </label>
       <select
@@ -316,7 +318,7 @@ function ConfigField({ label, value, disabled, options, onChange }: ConfigFieldP
           sfx.playClick();
           onChange(Number(e.target.value));
         }}
-        className="h-11 w-full rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] px-3 text-sm font-bold text-[#18181B] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0D9488] disabled:opacity-75 disabled:cursor-not-allowed"
+        className="h-11 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-3 text-sm font-bold text-[#04134a] focus:outline-none focus:ring-2 focus:ring-[#c80018] disabled:opacity-75 disabled:cursor-not-allowed"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>

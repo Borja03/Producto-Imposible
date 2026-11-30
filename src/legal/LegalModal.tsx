@@ -15,13 +15,13 @@ export const LEGAL_DOCS: Array<{ id: LegalDoc; label: string }> = [
 function S({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-2">
-      <h3 className="font-display text-lg font-extrabold text-[#18181B]">{title}</h3>
+      <h3 className="font-display text-xl uppercase text-[#04134a]">{title}</h3>
       {children}
     </section>
   );
 }
 
-const link = 'underline underline-offset-2 hover:text-[#E11D48]';
+const link = 'font-bold text-[#0a2f8f] underline underline-offset-2 hover:text-[#c80018]';
 
 function Content({ doc }: { doc: LegalDoc }) {
   const mail = (
@@ -231,35 +231,42 @@ export function LegalModal({ doc, onSelect, onClose }: LegalModalProps) {
   const current = LEGAL_DOCS.find((d) => d.id === doc)!;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#18181B]/60 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#04134a]/80 backdrop-blur-xs p-4" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"
         aria-label={current.label}
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border-2 border-[#18181B] bg-white studio-shadow"
+        className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border-[6px] border-[#ffe600] tele-card-panel tele-tv-shadow"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 border-b-2 border-[#18181B] px-5 py-3">
-          <h2 className="font-display text-xl font-extrabold">{current.label}</h2>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="cursor-pointer p-2">
+        <div className="flex items-center justify-between gap-3 border-b-2 border-[#0a2f8f]/20 px-5 py-3">
+          <h2 className="font-display text-2xl uppercase text-[#c80018]">{current.label}</h2>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar"
+            className="tele-btn tele-btn-chrome cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <nav className="flex flex-wrap gap-2 px-5 pt-3 text-xs font-bold">
+        <nav className="flex flex-wrap gap-2 px-5 pt-3 text-xs font-extrabold">
           {LEGAL_DOCS.map((d) => (
             <button
               key={d.id}
               type="button"
               onClick={() => onSelect(d.id)}
-              className={`cursor-pointer rounded-lg border-2 border-[#18181B] px-2.5 py-1 ${d.id === doc ? 'bg-[#18181B] text-white' : 'bg-white'}`}
+              className={`cursor-pointer rounded-full border-2 border-[#04134a] px-3 py-1 ${
+                d.id === doc ? 'bg-[#04134a] text-[#ffe600]' : 'bg-white text-[#04134a] hover:bg-[#dfe6f5]'
+              }`}
             >
               {d.label}
             </button>
           ))}
         </nav>
-        <div key={doc} className="space-y-5 overflow-y-auto px-5 py-4 text-sm leading-relaxed text-[#3F3F46]">
+        <div key={doc} className="space-y-5 overflow-y-auto px-5 py-4 text-sm leading-relaxed text-[#1e293b]">
           <Content doc={doc} />
-          <p className="text-xs">Última actualización: {LEGAL.actualizado}.</p>
+          <p className="text-xs font-bold text-[#0a2f8f]">Última actualización: {LEGAL.actualizado}.</p>
         </div>
       </div>
     </div>

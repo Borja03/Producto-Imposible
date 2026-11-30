@@ -310,7 +310,7 @@ export function PosterEditorPhase({
 
     sfx.playClick();
     ctx.save();
-    ctx.font = `800 ${canvasTextSize}px "Bricolage Grotesque", sans-serif`;
+    ctx.font = `800 ${canvasTextSize}px "Arimo", Impact, sans-serif`;
     ctx.fillStyle = color;
     ctx.textBaseline = 'middle';
     ctx.fillText(canvasTextValue.trim(), pendingTextPos.x, pendingTextPos.y);
@@ -349,29 +349,29 @@ export function PosterEditorPhase({
 
       {/* Secret Assigned Combo */}
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border-2 border-[#18181B] bg-[#F59E0B] p-4 sm:p-5 studio-shadow-sm">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#18181B]">
+        <div className="rounded-2xl border-4 border-[#04134a] bg-[#ffe600] p-4 sm:p-5 text-[#16033a] tele-tv-shadow-sm">
+          <p className="inline-block bg-[#04134a] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-[#ffe600] mb-1.5">
             Problema asignado (secreto)
           </p>
-          <p className="mt-1.5 font-display text-lg font-extrabold text-[#18181B] sm:text-xl">
+          <p className="font-display text-xl sm:text-2xl uppercase leading-tight text-[#16033a]">
             “{phaseData?.assignedProblemText}”
           </p>
         </div>
-        <div className="rounded-xl border-2 border-[#18181B] bg-[#0D9488] p-4 sm:p-5 text-white studio-shadow-sm">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-[#CCFBF1]">
+        <div className="rounded-2xl border-4 border-[#ffe600] bg-[#c80018] p-4 sm:p-5 text-white tele-tv-shadow-sm">
+          <p className="inline-block bg-[#ffe600] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-[#04134a] mb-1.5">
             Restricción obligatoria (secreta)
           </p>
-          <p className="mt-1.5 font-display text-lg font-extrabold text-white sm:text-xl">
+          <p className="font-display text-xl sm:text-2xl uppercase leading-tight text-white">
             “{phaseData?.assignedRestrictionText}”
           </p>
         </div>
       </section>
 
       {submitted ? (
-        <section className="rounded-2xl border-2 border-[#18181B] bg-white p-6 sm:p-8 studio-shadow">
+        <section className="rounded-2xl border-[6px] border-[#ffe600] tele-card-panel p-6 sm:p-8 tele-tv-shadow">
           <div className="mx-auto max-w-md space-y-5 text-center">
-            <div className="inline-flex items-center gap-2 font-display text-xl font-extrabold text-[#0D9488]">
-              <CheckCircle2 className="h-6 w-6" />
+            <div className="inline-flex items-center gap-2 font-display text-2xl uppercase text-[#0d9488] animate-tele-slam">
+              <CheckCircle2 className="h-7 w-7" />
               <span>¡Cartel enviado al plató!</span>
             </div>
             <PosterCard
@@ -381,7 +381,7 @@ export function PosterEditorPhase({
               imageData={previewImage}
               designerName={roomState.me.name}
             />
-            <p className="flex items-center justify-center gap-1.5 text-sm text-[#52525B]">
+            <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-[#0a2f8f]">
               <Lock className="h-4 w-4" />
               <span>Esperando a que los demás terminen su anuncio...</span>
             </p>
@@ -390,9 +390,9 @@ export function PosterEditorPhase({
       ) : (
         <div className="grid gap-6 lg:grid-cols-12 items-start">
           {/* Left: Drawing Canvas Studio */}
-          <section className="lg:col-span-7 rounded-2xl border-2 border-[#18181B] bg-white p-4 sm:p-5 studio-shadow space-y-4">
+          <section className="lg:col-span-7 rounded-2xl border-[6px] border-[#c9d2e3] tele-card-panel p-4 sm:p-5 tele-tv-shadow space-y-4">
             {/* Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E7] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#0a2f8f]/20 pb-3">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
@@ -401,8 +401,8 @@ export function PosterEditorPhase({
                     setTool('pencil');
                     setPendingTextPos(null);
                   }}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#18181B] px-3 text-xs font-bold cursor-pointer ${
-                    tool === 'pencil' ? 'bg-[#18181B] text-white' : 'bg-[#FAF6EC] text-[#18181B]'
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#04134a] px-3 text-xs font-extrabold uppercase cursor-pointer ${
+                    tool === 'pencil' ? 'bg-[#04134a] text-[#ffe600]' : 'bg-white text-[#04134a]'
                   }`}
                 >
                   <Pencil className="h-4 w-4" />
@@ -415,8 +415,8 @@ export function PosterEditorPhase({
                     setTool('eraser');
                     setPendingTextPos(null);
                   }}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#18181B] px-3 text-xs font-bold cursor-pointer ${
-                    tool === 'eraser' ? 'bg-[#18181B] text-white' : 'bg-[#FAF6EC] text-[#18181B]'
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#04134a] px-3 text-xs font-extrabold uppercase cursor-pointer ${
+                    tool === 'eraser' ? 'bg-[#04134a] text-[#ffe600]' : 'bg-white text-[#04134a]'
                   }`}
                 >
                   <Eraser className="h-4 w-4" />
@@ -428,8 +428,8 @@ export function PosterEditorPhase({
                     sfx.playClick();
                     setTool('text');
                   }}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#18181B] px-3 text-xs font-bold cursor-pointer ${
-                    tool === 'text' ? 'bg-[#18181B] text-white' : 'bg-[#FAF6EC] text-[#18181B]'
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#04134a] px-3 text-xs font-extrabold uppercase cursor-pointer ${
+                    tool === 'text' ? 'bg-[#04134a] text-[#ffe600]' : 'bg-white text-[#04134a]'
                   }`}
                 >
                   <Type className="h-4 w-4" />
@@ -444,7 +444,7 @@ export function PosterEditorPhase({
                   onClick={handleUndo}
                   title="Deshacer"
                   aria-label="Deshacer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#18181B] bg-[#FAF6EC] text-[#18181B] disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#04134a] bg-white text-[#04134a] disabled:opacity-40 cursor-pointer"
                 >
                   <Undo2 className="h-4 w-4" />
                 </button>
@@ -454,17 +454,17 @@ export function PosterEditorPhase({
                   onClick={handleRedo}
                   title="Rehacer"
                   aria-label="Rehacer"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#18181B] bg-[#FAF6EC] text-[#18181B] disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#04134a] bg-white text-[#04134a] disabled:opacity-40 cursor-pointer"
                 >
                   <Redo2 className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={handleClearCanvas}
-                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#18181B] px-3 text-xs font-bold cursor-pointer ${
+                  className={`inline-flex h-10 items-center gap-1.5 rounded-lg border-2 border-[#04134a] px-3 text-xs font-extrabold uppercase cursor-pointer ${
                     confirmClear
-                      ? 'bg-[#E11D48] text-white'
-                      : 'bg-[#FAF6EC] text-[#18181B] hover:bg-[#FFF1F2]'
+                      ? 'bg-[#c80018] text-white'
+                      : 'bg-white text-[#04134a] hover:bg-[#fff1f2]'
                   }`}
                 >
                   <Trash2 className="h-4 w-4" />
@@ -487,15 +487,15 @@ export function PosterEditorPhase({
                     }}
                     className={`h-8 w-8 rounded-lg border-2 cursor-pointer transition-transform ${
                       color === swatch && tool !== 'eraser'
-                        ? 'border-[#18181B] scale-110 ring-2 ring-[#E11D48]'
-                        : 'border-[#18181B]/40'
+                        ? 'border-[#04134a] scale-110 ring-2 ring-[#c80018]'
+                        : 'border-[#04134a]/40'
                     }`}
                     style={{ backgroundColor: swatch }}
                   />
                 ))}
                 <label
                   title="Color personalizado"
-                  className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#18181B] bg-[#FAF6EC] px-2 text-xs font-bold cursor-pointer"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#04134a] bg-white px-2 text-xs font-bold text-[#04134a] cursor-pointer"
                 >
                   <span>Más</span>
                   <input
@@ -511,12 +511,12 @@ export function PosterEditorPhase({
               </div>
 
               {tool === 'text' ? (
-                <div className="flex items-center gap-2 text-xs font-bold">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#04134a]">
                   <span>Tamaño texto:</span>
                   <select
                     value={canvasTextSize}
                     onChange={(e) => setCanvasTextSize(Number(e.target.value))}
-                    className="h-9 rounded-lg border-2 border-[#18181B] bg-[#FAF6EC] px-2 font-bold"
+                    className="h-9 rounded-lg border-2 border-[#04134a] bg-white px-2 font-bold text-[#04134a]"
                   >
                     <option value={22}>Pequeño</option>
                     <option value={32}>Mediano</option>
@@ -531,10 +531,10 @@ export function PosterEditorPhase({
                       key={b.size}
                       type="button"
                       onClick={() => setBrushSize(b.size)}
-                      className={`h-9 rounded-lg border-2 border-[#18181B] px-2.5 text-xs font-bold cursor-pointer ${
+                      className={`h-9 rounded-lg border-2 border-[#04134a] px-2.5 text-xs font-extrabold cursor-pointer ${
                         brushSize === b.size
-                          ? 'bg-[#F59E0B] text-[#18181B]'
-                          : 'bg-[#FAF6EC] text-[#52525B]'
+                          ? 'bg-[#ffe600] text-[#04134a]'
+                          : 'bg-white text-[#334155]'
                       }`}
                     >
                       {b.label}
@@ -545,13 +545,13 @@ export function PosterEditorPhase({
             </div>
 
             {tool === 'text' && (
-              <p className="rounded-lg border border-[#0D9488] bg-[#F0FDFA] px-3 py-2 text-xs font-semibold text-[#115E59]">
+              <p className="rounded-lg border-2 border-[#0d9488] bg-[#e6fffa] px-3 py-2 text-xs font-bold text-[#064e3b]">
                 Haz clic o toca cualquier punto del lienzo para colocar un rótulo dentro del dibujo.
               </p>
             )}
 
             {/* Canvas Container */}
-            <div className="relative w-full overflow-hidden rounded-xl border-2 border-[#18181B] bg-white">
+            <div className="relative w-full overflow-hidden rounded-xl border-4 border-[#04134a] bg-white shadow-inner">
               <canvas
                 ref={canvasRef}
                 width={CANVAS_W}
@@ -568,7 +568,7 @@ export function PosterEditorPhase({
 
               {pendingTextPos && (
                 <div
-                  className="absolute z-10 flex items-center gap-1.5 rounded-xl border-2 border-[#18181B] bg-white p-2 studio-shadow-sm"
+                  className="absolute z-10 flex items-center gap-1.5 rounded-xl border-[3px] border-[#04134a] bg-[#ffe600] p-2 shadow-lg"
                   style={{
                     left: `${Math.min(Math.max(pendingTextPos.pctX, 8), 65)}%`,
                     top: `${Math.min(Math.max(pendingTextPos.pctY, 8), 80)}%`,
@@ -589,12 +589,12 @@ export function PosterEditorPhase({
                       }
                     }}
                     placeholder="Escribe aquí..."
-                    className="h-9 w-36 rounded-lg border border-[#18181B] bg-[#FAF6EC] px-2.5 text-sm font-bold focus:outline-none"
+                    className="h-9 w-36 rounded-lg border-2 border-[#04134a] bg-white px-2.5 text-sm font-bold text-[#04134a] focus:outline-none"
                   />
                   <button
                     type="button"
                     onClick={handleStampText}
-                    className="h-9 rounded-lg border-2 border-[#18181B] bg-[#0D9488] px-3 text-xs font-bold text-white cursor-pointer"
+                    className="h-9 rounded-lg border-2 border-[#04134a] bg-[#c80018] px-3 text-xs font-extrabold uppercase text-white cursor-pointer"
                   >
                     Poner
                   </button>
@@ -604,9 +604,9 @@ export function PosterEditorPhase({
           </section>
 
           {/* Right: Ad Copy & Submission */}
-          <section className="lg:col-span-5 rounded-2xl border-2 border-[#18181B] bg-white p-5 sm:p-6 studio-shadow space-y-5">
-            <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-              <h2 className="font-display text-xl font-extrabold text-[#18181B]">
+          <section className="lg:col-span-5 rounded-2xl border-[6px] border-[#ffe600] tele-card-panel p-5 sm:p-6 tele-tv-shadow space-y-5">
+            <div className="flex items-center justify-between border-b-2 border-[#0a2f8f]/20 pb-3">
+              <h2 className="font-display text-2xl uppercase text-[#c80018]">
                 Ficha del anuncio
               </h2>
               <button
@@ -615,10 +615,10 @@ export function PosterEditorPhase({
                   setPreviewImage(exportCanvasData());
                   setShowPreviewModal((prev) => !prev);
                 }}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border-2 border-[#18181B] bg-[#FAF6EC] px-3 text-xs font-bold text-[#18181B] hover:bg-[#F2ECE1] cursor-pointer"
+                className="tele-btn tele-btn-chrome inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-extrabold cursor-pointer"
               >
-                <Eye className="h-3.5 w-3.5" />
-                <span>{showPreviewModal ? 'Ocultar vista previa' : 'Ver cartel'}</span>
+                <Eye className="h-3.5 w-3.5 text-[#0a2f8f]" />
+                <span>{showPreviewModal ? 'Ocultar vista' : 'Ver cartel'}</span>
               </button>
             </div>
 
@@ -635,7 +635,7 @@ export function PosterEditorPhase({
                 <button
                   type="button"
                   onClick={() => setShowPreviewModal(false)}
-                  className="w-full h-11 rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] text-sm font-bold text-[#18181B] cursor-pointer"
+                  className="tele-btn tele-btn-blue w-full h-11 rounded-full font-display text-lg uppercase tracking-wide cursor-pointer"
                 >
                   Volver a editar textos
                 </button>
@@ -644,10 +644,10 @@ export function PosterEditorPhase({
               <form onSubmit={handleFinalSubmit} className="space-y-4">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label htmlFor="product-title" className="text-sm font-bold text-[#18181B]">
+                    <label htmlFor="product-title" className="text-sm font-extrabold text-[#04134a]">
                       Nombre comercial del producto
                     </label>
-                    <span className="font-mono text-xs text-[#52525B]">{title.length}/48</span>
+                    <span className="font-mono text-xs font-bold text-[#0a2f8f]">{title.length}/48</span>
                   </div>
                   <input
                     id="product-title"
@@ -657,16 +657,16 @@ export function PosterEditorPhase({
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Ej. Dentífrico Reptil-X 3000"
-                    className="h-11 w-full rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] px-3.5 text-base font-bold text-[#18181B] placeholder:text-[#71717A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
+                    className="h-11 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-3.5 text-base font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label htmlFor="product-slogan" className="text-sm font-bold text-[#18181B]">
+                    <label htmlFor="product-slogan" className="text-sm font-extrabold text-[#04134a]">
                       Eslogan publicitario
                     </label>
-                    <span className="font-mono text-xs text-[#52525B]">{slogan.length}/80</span>
+                    <span className="font-mono text-xs font-bold text-[#0a2f8f]">{slogan.length}/80</span>
                   </div>
                   <input
                     id="product-slogan"
@@ -675,16 +675,16 @@ export function PosterEditorPhase({
                     value={slogan}
                     onChange={(e) => setSlogan(e.target.value)}
                     placeholder="Ej. ¡Sonrisas jurásicas sin mordiscos!"
-                    className="h-11 w-full rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] px-3.5 text-sm font-semibold text-[#18181B] placeholder:text-[#71717A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
+                    className="h-11 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-3.5 text-sm font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label htmlFor="product-desc" className="text-sm font-bold text-[#18181B]">
+                    <label htmlFor="product-desc" className="text-sm font-extrabold text-[#04134a]">
                       Breve descripción
                     </label>
-                    <span className="font-mono text-xs text-[#52525B]">{description.length}/160</span>
+                    <span className="font-mono text-xs font-bold text-[#0a2f8f]">{description.length}/160</span>
                   </div>
                   <textarea
                     id="product-desc"
@@ -693,14 +693,14 @@ export function PosterEditorPhase({
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Explica en una frase por qué resuelve el problema cumpliendo la restricción."
-                    className="w-full rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] p-3.5 text-sm font-medium text-[#18181B] placeholder:text-[#71717A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
+                    className="w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white p-3.5 text-sm font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
 
                 {error && (
                   <div
                     role="alert"
-                    className="rounded-xl border-2 border-[#E11D48] bg-[#FFF1F2] px-4 py-3 text-sm font-semibold text-[#9F1239]"
+                    className="rounded-xl border-2 border-[#c80018] bg-[#fff1f2] px-4 py-3 text-sm font-bold text-[#9f1239]"
                   >
                     {error}
                   </div>
@@ -708,10 +708,10 @@ export function PosterEditorPhase({
 
                 <button
                   type="submit"
-                  className="studio-btn flex h-13 w-full items-center justify-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#E11D48] px-6 text-base font-extrabold text-white studio-shadow-sm cursor-pointer"
+                  className="tele-btn tele-btn-red tele-shine-overlay flex h-14 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-xl tracking-wide uppercase cursor-pointer"
                 >
                   <Send className="h-5 w-5" />
-                  <span>Enviar cartel terminado</span>
+                  <span>ENVIAR CARTEL TERMINADO</span>
                 </button>
               </form>
             )}

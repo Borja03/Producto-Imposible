@@ -58,28 +58,28 @@ export function WriteRestrictionPhase({
         progressText={`${readyCount}/${roomState.players.length} enviados`}
       />
 
-      <section className="rounded-2xl border-2 border-[#18181B] bg-[#F59E0B] p-6 studio-shadow">
-        <p className="text-xs font-bold uppercase tracking-wider text-[#18181B]">
-          Problema anónimo asignado
-        </p>
-        <p className="mt-2 font-display text-2xl font-extrabold text-[#18181B] sm:text-3xl leading-snug">
+      <section className="rounded-2xl border-4 border-[#04134a] bg-[#ffe600] p-6 text-[#04134a] tele-tv-shadow">
+        <div className="inline-block bg-[#c80018] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white animate-tele-ribbon mb-2">
+          PROBLEMA ANÓNIMO ASIGNADO
+        </div>
+        <p className="font-display text-2xl sm:text-4xl uppercase leading-tight text-[#16033a] animate-tele-slam">
           “{phaseData?.assignedProblemText}”
         </p>
       </section>
 
-      <section className="rounded-2xl border-2 border-[#18181B] bg-white p-6 sm:p-8 studio-shadow">
+      <section className="rounded-2xl border-[6px] border-[#c9d2e3] tele-card-panel p-6 sm:p-8 tele-tv-shadow">
         {submitted ? (
           <div className="space-y-4 text-center py-4">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#18181B] bg-[#0D9488] text-white">
-              <CheckCircle2 className="h-6 w-6" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-[#04134a] bg-[#0d9488] text-white shadow-md">
+              <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h2 className="font-display text-2xl font-extrabold text-[#18181B]">
-              Restricción bloqueada y enviada
+            <h2 className="font-display text-3xl uppercase text-[#04134a] animate-tele-slam">
+              ¡Restricción bloqueada y enviada!
             </h2>
-            <div className="mx-auto max-w-xl rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] p-4 text-base font-semibold text-[#18181B]">
+            <div className="mx-auto max-w-xl rounded-xl border-[3px] border-[#0a2f8f] bg-white p-4 text-lg font-bold text-[#04134a]">
               “{text}”
             </div>
-            <p className="text-sm text-[#52525B] flex items-center justify-center gap-1.5">
+            <p className="text-sm font-bold text-[#0a2f8f] flex items-center justify-center gap-1.5">
               <Lock className="h-4 w-4" />
               <span>Esperando a que los demás envíen su restricción para sortear los inventos...</span>
             </p>
@@ -88,10 +88,10 @@ export function WriteRestrictionPhase({
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label htmlFor="restriction-input" className="text-sm font-bold text-[#18181B]">
+                <label htmlFor="restriction-input" className="text-sm font-extrabold uppercase text-[#04134a]">
                   Tu restricción obligatoria para este problema
                 </label>
-                <span className="font-mono text-xs font-bold tabular-nums text-[#52525B]">
+                <span className="rounded bg-[#04134a] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-[#ffe600]">
                   {text.length} / {maxLen}
                 </span>
               </div>
@@ -103,30 +103,30 @@ export function WriteRestrictionPhase({
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Ej. No puede usar electricidad / Tiene que caber en un bolsillo / Debe ser completamente invisible..."
-                className="w-full rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] p-4 text-lg font-semibold text-[#18181B] placeholder:text-[#71717A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
+                className="w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white p-4 text-lg font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
               />
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="rounded-xl border-2 border-[#E11D48] bg-[#FFF1F2] px-4 py-3 text-sm font-semibold text-[#9F1239]"
+                className="rounded-xl border-2 border-[#c80018] bg-[#fff1f2] px-4 py-3 text-sm font-bold text-[#9f1239]"
               >
                 {error}
               </div>
             )}
 
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-[#52525B]">
-                <ShieldAlert className="h-4 w-4 text-[#E11D48] shrink-0" />
+              <p className="flex items-center gap-1.5 text-xs font-bold text-[#0a2f8f]">
+                <ShieldAlert className="h-4 w-4 text-[#c80018] shrink-0" />
                 <span>Una vez enviada no se puede modificar.</span>
               </p>
               <button
                 type="submit"
-                className="studio-btn inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#E11D48] px-6 text-base font-extrabold text-white studio-shadow-sm cursor-pointer whitespace-nowrap"
+                className="tele-btn tele-btn-red tele-shine-overlay inline-flex h-13 items-center justify-center gap-2 rounded-full px-7 font-display text-xl tracking-wide uppercase cursor-pointer whitespace-nowrap"
               >
                 <Send className="h-4 w-4" />
-                <span>Enviar restricción</span>
+                <span>ENVIAR RESTRICCIÓN</span>
               </button>
             </div>
           </form>

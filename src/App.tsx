@@ -22,6 +22,16 @@ import { LEGAL_DOCS, LegalModal, type LegalDoc } from './legal/LegalModal';
 import { sfx } from './lib/sound';
 import type { ClientRoomState, GameConfig, GamePhase } from './types/game';
 
+const TICKER_ITEMS = [
+  '1. ESCRIBE UN PROBLEMA ABSURDO',
+  '2. PONLE UNA TRABA IMPOSIBLE',
+  '3. DISEÑA EL ANUNCIO EN DIRECTO',
+  '4. ¡VÉNDELO AL MEJOR POSTOR!',
+  'PERO ESPERA, ¡AÚN HAY MÁS!',
+  '¡LLAMA YA Y CONSIGUE INVERSIÓN RÉCORD!',
+  'SIN REGISTROS · SIN DESCARGAS · HASTA 12 CONCURSANTES',
+];
+
 export default function App() {
   const [roomState, setRoomState] = useState<ClientRoomState | null>(null);
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
@@ -30,6 +40,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [muted, setMuted] = useState(() => sfx.isMuted());
+  const [musicMuted, setMusicMuted] = useState(() => sfx.isMusicMuted());
   // Permite enlazar un texto legal directamente: /?legal=privacidad
   const [legalDoc, setLegalDoc] = useState<LegalDoc | null>(() => {
     const wanted = new URLSearchParams(window.location.search).get('legal');
@@ -109,6 +120,12 @@ export default function App() {
     const next = !muted;
     sfx.setMuted(next);
     setMuted(next);
+  };
+
+  const handleToggleMusic = () => {
+    const next = !musicMuted;
+    sfx.setMusicMuted(next);
+    setMusicMuted(next);
   };
 
   const handleCreateRoom = async (playerName: string) => {
@@ -319,12 +336,35 @@ export default function App() {
     }
   };
 
+  const isPurpleStage =
+    roomState?.phase === 'PRESENTING' ||
+    roomState?.phase === 'ROUND_RESULTS' ||
+    roomState?.phase === 'FINAL_RESULTS';
+
+  const tickerBadge =
+    roomState?.phase === 'PRESENTING' || roomState?.phase === 'INVESTING'
+      ? '¡LLAMA YA!'
+      : 'OFERTÓN';
+
+  const tickerText = roomState?.presentationPhase
+    ? `PRESENTANDO AHORA: ${roomState.presentationPhase.currentPresenterName.toUpperCase()} ★ PREPARA LA CARTERA: LUEGO TOCA INVERTIR ★ ¡PERO ESPERA, AÚN HAY MÁS! ★`
+    : `${TICKER_ITEMS.join(' ★ ')} ★`;
+
   return (
-    <div className="min-h-screen studio-grid-bg flex flex-col">
+    <div
+      className={`relative min-h-screen flex flex-col text-white ${
+        isPurpleStage ? 'tele-stage-purple' : 'tele-stage-blue'
+      }`}
+    >
+      {/* Subtle 2000s CRT TV Scanlines Overlay */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 tele-scanlines opacity-50" />
+
       <TopBar
         roomState={roomState}
         muted={muted}
+        musicMuted={musicMuted}
         onToggleMute={handleToggleMute}
+        onToggleMusic={handleToggleMusic}
         onLeaveRoom={handleLeaveRoom}
         onOpenRules={() => setRulesOpen(true)}
       />
@@ -332,22 +372,43 @@ export default function App() {
       {!socketConnected && (
         <div
           role="status"
-          className="border-b-2 border-[#18181B] bg-[#E11D48] px-4 py-2 text-center text-xs font-bold text-white flex items-center justify-center gap-2"
+          className="relative z-20 border-b-4 border-[#ffe600] bg-[#c80018] px-4 py-2.5 text-center text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2"
         >
           <WifiOff className="h-4 w-4 shrink-0" />
-          <span>Conexión perdida con el servidor. Intentando reconectar automáticamente...</span>
+          <span>SEÑAL DE TELETIENDA INTERRUMPIDA. Reconectando automáticamente con el estudio...</span>
         </div>
       )}
 
-      <div className="flex-1">{renderPhase()}</div>
+      <div className="relative z-10 flex-1">{renderPhase()}</div>
 
-      <footer className="flex flex-wrap justify-center gap-x-4 gap-y-2 border-t-2 border-[#18181B] px-4 py-4 text-xs font-semibold text-[#52525B]">
+      {/* 2000s Teletienda Bottom Scrolling Chyron / Ticker */}
+      <div
+        aria-hidden="true"
+        className={`relative z-10 flex items-stretch overflow-hidden border-t-4 border-[#ffe600] ${
+          isPurpleStage ? 'bg-[#c80018]' : 'bg-[#04134a]'
+        }`}
+      >
+        <div className="shrink-0 bg-[#ffe600] px-4 sm:px-6 py-2.5 font-display text-lg sm:text-xl text-[#04134a] tracking-wide flex items-center shadow-md z-10">
+          {tickerBadge}
+        </div>
+        <div className="flex-1 overflow-hidden flex items-center">
+          <div className="animate-tele-marquee whitespace-nowrap py-2 text-sm sm:text-base font-bold text-white tracking-wide">
+            <span className="px-4">{tickerText}</span>
+            <span className="px-4">{tickerText}</span>
+          </div>
+        </div>
+      </div>
+
+      <footer className="relative z-10 flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-white/15 bg-[#04134a]/95 px-4 py-3.5 text-xs font-bold text-[#dfe6f5]">
         {LEGAL_DOCS.map((d) => (
           <button
             key={d.id}
             type="button"
-            onClick={() => setLegalDoc(d.id)}
-            className="cursor-pointer underline underline-offset-2 hover:text-[#E11D48]"
+            onClick={() => {
+              sfx.playClick();
+              setLegalDoc(d.id);
+            }}
+            className="cursor-pointer underline underline-offset-2 hover:text-[#ffe600] transition-colors"
           >
             {d.label}
           </button>

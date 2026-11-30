@@ -1,52 +1,327 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", Impact, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Arimo", Arial, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #FAF6EC;
-    color: #18181B;
+    background-color: #04134a;
+    color: #ffffff;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
+    letter-spacing: 0.02em;
   }
 }
 
-.studio-shadow {
-  box-shadow: 4px 4px 0px #18181B;
+/* 2000s Teletienda Studio Backdrops */
+.tele-stage-blue {
+  background: radial-gradient(circle at 30% 35%, #1f6fe0 0%, #0a2f8f 55%, #04134a 100%);
 }
 
-.studio-shadow-sm {
-  box-shadow: 2px 2px 0px #18181B;
+.tele-stage-purple {
+  background: radial-gradient(circle at 35% 40%, #8a2bd0 0%, #3a0f7a 55%, #16033a 100%);
 }
 
-.studio-btn {
-  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+.tele-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0px,
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 4px
+  );
 }
 
-.studio-btn:hover:not(:disabled) {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px #18181B;
+/* Brushed Chrome / Metallic Broadcast Bar */
+.tele-chrome-bar {
+  background: linear-gradient(180deg, #ffffff 0%, #c9d2e3 52%, #8e9ab5 100%);
 }
 
-.studio-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #18181B;
+/* Light Chrome-Silver Info Card */
+.tele-card-panel {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6f5 100%);
+  color: #04134a;
 }
 
-.studio-grid-bg {
-  background-image: radial-gradient(#18181B18 1px, transparent 1px);
-  background-size: 20px 20px;
+/* Classic Infomercial Headline Drop Shadow */
+.tele-title-shadow {
+  text-shadow: 3px 3px 0 #c80018, 6px 6px 0 #04134a;
+}
+
+.tele-title-shadow-sm {
+  text-shadow: 2px 2px 0 #c80018, 4px 4px 0 #04134a;
+}
+
+.tele-tv-shadow {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.tele-tv-shadow-sm {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* 20-Point Infomercial Starburst Seal */
+.tele-starburst {
+  clip-path: polygon(
+    50% 0,
+    61% 13%,
+    79% 7%,
+    81% 25%,
+    98% 30%,
+    88% 46%,
+    100% 62%,
+    83% 68%,
+    85% 87%,
+    66% 85%,
+    57% 100%,
+    44% 87%,
+    26% 96%,
+    21% 78%,
+    2% 74%,
+    13% 58%,
+    0 41%,
+    17% 33%,
+    13% 14%,
+    33% 16%
+  );
+}
+
+/* Glossy 3D Pill / Bevel Buttons */
+.tele-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.tele-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.tele-btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.tele-btn-red {
+  background: linear-gradient(180deg, #ff2b44 0%, #e8152f 48%, #a80014 100%);
+  border: 3px solid #7a000f;
+  box-shadow: 0 5px 0 #5c000b, 0 10px 20px rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+}
+.tele-btn-red:active:not(:disabled) {
+  box-shadow: 0 2px 0 #5c000b, 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tele-btn-gold {
+  background: linear-gradient(180deg, #fff685 0%, #ffe600 48%, #ffc400 100%);
+  border: 3px solid #7a5c00;
+  box-shadow: 0 5px 0 #7a5c00, 0 10px 20px rgba(0, 0, 0, 0.35);
+  color: #16033a;
+}
+.tele-btn-gold:active:not(:disabled) {
+  box-shadow: 0 2px 0 #7a5c00, 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.tele-btn-blue {
+  background: linear-gradient(180deg, #3c86f5 0%, #2a6fd6 48%, #0a2f8f 100%);
+  border: 3px solid #04134a;
+  box-shadow: 0 5px 0 #04134a, 0 8px 16px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+}
+.tele-btn-blue:active:not(:disabled) {
+  box-shadow: 0 2px 0 #04134a, 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.tele-btn-teal {
+  background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 48%, #0f766e 100%);
+  border: 3px solid #064e3b;
+  box-shadow: 0 5px 0 #064e3b, 0 8px 16px rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+}
+.tele-btn-teal:active:not(:disabled) {
+  box-shadow: 0 2px 0 #064e3b, 0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+.tele-btn-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6f5 55%, #b8c4db 100%);
+  border: 2px solid #04134a;
+  box-shadow: 0 3px 0 #04134a;
+  color: #04134a;
+}
+.tele-btn-chrome:active:not(:disabled) {
+  box-shadow: 0 1px 0 #04134a;
+}
+
+/* =========================================================
+   2000s TELETIENDA KINETIC TEXT MOVEMENTS & ANIMATIONS
+   ========================================================= */
+
+@keyframes tele-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tele-slam {
+  0% {
+    opacity: 0;
+    transform: scale(1.24) rotate(-3deg) translateY(-10px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.97) rotate(0.6deg) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes tele-ribbon-bob {
+  0%, 100% {
+    transform: rotate(-2.5deg) scale(1) translateY(0);
+  }
+  50% {
+    transform: rotate(-1.2deg) scale(1.03) translateY(-3px);
+  }
+}
+
+@keyframes tele-starburst-wobble {
+  0%, 100% {
+    transform: rotate(-7deg) scale(1);
+  }
+  50% {
+    transform: rotate(7deg) scale(1.07);
+  }
+}
+
+@keyframes tele-live-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes tele-wipe-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tele-hero-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.012);
+  }
+}
+
+@keyframes tele-urgent-flash {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+@keyframes tele-shine-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  35%, 100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.animate-tele-marquee {
+  display: flex;
+  width: max-content;
+  animation: tele-marquee 26s linear infinite;
+}
+
+.animate-tele-marquee-fast {
+  display: flex;
+  width: max-content;
+  animation: tele-marquee 18s linear infinite;
+}
+
+.animate-tele-marquee:hover,
+.animate-tele-marquee-fast:hover {
+  animation-play-state: paused;
+}
+
+.animate-tele-slam {
+  animation: tele-slam 520ms cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+.animate-tele-ribbon {
+  animation: tele-ribbon-bob 2.6s ease-in-out infinite;
+}
+
+.animate-tele-starburst {
+  animation: tele-starburst-wobble 3.2s ease-in-out infinite;
+}
+
+.animate-tele-live-dot {
+  animation: tele-live-dot 1.1s ease-in-out infinite;
+}
+
+.animate-tele-wipe {
+  animation: tele-wipe-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-tele-hero {
+  animation: tele-hero-float 4.2s ease-in-out infinite;
+}
+
+.animate-tele-urgent {
+  animation: tele-urgent-flash 650ms ease-in-out infinite;
+}
+
+.tele-shine-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  pointer-events: none;
+  animation: tele-shine-sweep 3.8s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .studio-btn {
+  .tele-btn {
     transition: none;
+  }
+  .animate-tele-marquee,
+  .animate-tele-marquee-fast,
+  .animate-tele-slam,
+  .animate-tele-ribbon,
+  .animate-tele-starburst,
+  .animate-tele-live-dot,
+  .animate-tele-wipe,
+  .animate-tele-hero,
+  .animate-tele-urgent,
+  .tele-shine-overlay::after {
+    animation: none !important;
   }
 }

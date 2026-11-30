@@ -26,25 +26,30 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-8">
       {/* Winner Reveal Banner */}
-      <section className="rounded-2xl border-2 border-[#18181B] bg-[#F59E0B] p-6 sm:p-8 studio-shadow">
+      <section className="rounded-2xl border-4 border-[#04134a] bg-[#ffe600] p-6 sm:p-8 text-[#16033a] tele-tv-shadow">
         <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#18181B]">
-              <Trophy className="h-4 w-4" />
-              <span>
-                Resultados de la Ronda {phase.roundNumber} de {roomState.config.rounds}
-              </span>
+          <div className="flex items-center gap-5">
+            <div className="hidden sm:flex h-24 w-24 shrink-0 items-center justify-center text-center bg-[#c80018] text-[#ffe600] font-display text-lg leading-tight tele-starburst animate-tele-starburst shadow-md">
+              <span>¡TOP VENTAS!</span>
             </div>
-            <h1 className="font-display text-3xl font-extrabold text-[#18181B] sm:text-4xl text-balance">
-              {isTie
-                ? `¡Empate en la cima! Victoria compartida`
-                : `¡${winners[0]?.designerName ?? 'Ganador'} gana la ronda!`}
-            </h1>
-            <p className="text-base font-bold text-[#18181B]">
-              {isTie
-                ? `${winners.map((w) => w.designerName).join(' y ')} recaudaron ${formatMoney(phase.topAmount)} cada uno.`
-                : `Su producto “${winners[0]?.title}” recaudó ${formatMoney(phase.topAmount)}.`}
-            </p>
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 bg-[#c80018] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white animate-tele-ribbon">
+                <Trophy className="h-3.5 w-3.5" />
+                <span>
+                  Resultados de la Ronda {phase.roundNumber} de {roomState.config.rounds}
+                </span>
+              </div>
+              <h1 className="font-display text-4xl sm:text-5xl uppercase leading-none text-[#16033a] animate-tele-slam text-balance">
+                {isTie
+                  ? '¡EMPATE EN LA CIMA! VICTORIA COMPARTIDA'
+                  : `¡${winners[0]?.designerName ?? 'GANADOR'} GANA LA RONDA!`}
+              </h1>
+              <p className="text-base sm:text-lg font-extrabold text-[#04134a]">
+                {isTie
+                  ? `${winners.map((w) => w.designerName).join(' y ')} recaudaron ${formatMoney(phase.topAmount)} cada uno.`
+                  : `Su producto “${winners[0]?.title}” recaudó ${formatMoney(phase.topAmount)}.`}
+              </p>
+            </div>
           </div>
 
           {roomState.me.isAdmin ? (
@@ -54,13 +59,13 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
                 sfx.playPhaseChange();
                 onNextRound();
               }}
-              className="studio-btn inline-flex h-13 items-center justify-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#E11D48] px-6 text-base font-extrabold text-white studio-shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+              className="tele-btn tele-btn-red tele-shine-overlay inline-flex h-14 items-center justify-center gap-2 rounded-full px-7 font-display text-xl tracking-wide uppercase cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>{isLastRound ? 'Ver ganador final' : `Empezar ronda ${roomState.currentRound + 1}`}</span>
+              <span>{isLastRound ? 'VER GANADOR FINAL' : `EMPEZAR RONDA ${roomState.currentRound + 1}`}</span>
               <ArrowRight className="h-5 w-5" />
             </button>
           ) : (
-            <div className="rounded-xl border-2 border-[#18181B] bg-white px-4 py-3 text-sm font-bold text-[#18181B] shrink-0">
+            <div className="rounded-xl border-[3px] border-[#04134a] bg-white px-4 py-3 text-sm font-extrabold text-[#04134a] shrink-0">
               Esperando al administrador para continuar...
             </div>
           )}
@@ -69,7 +74,7 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
 
       {/* Ranked Products with Full Secret Reveal */}
       <section className="space-y-5">
-        <h2 className="font-display text-2xl font-extrabold text-[#18181B]">
+        <h2 className="font-display text-3xl uppercase tracking-wide text-[#ffe600] tele-title-shadow-sm">
           Clasificación y revelación de autores
         </h2>
 
@@ -77,8 +82,10 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
           {phase.results.map((res, index) => (
             <article
               key={res.designerId}
-              className={`grid gap-6 rounded-2xl border-2 border-[#18181B] bg-white p-5 sm:p-6 lg:grid-cols-12 studio-shadow ${
-                res.isWinner ? 'ring-4 ring-[#F59E0B]' : ''
+              className={`grid gap-6 rounded-2xl tele-card-panel p-5 sm:p-6 lg:grid-cols-12 tele-tv-shadow ${
+                res.isWinner
+                  ? 'border-[6px] border-[#ffe600] ring-4 ring-[#c80018]'
+                  : 'border-4 border-[#c9d2e3]'
               }`}
             >
               <div className="lg:col-span-5">
@@ -93,33 +100,32 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
               </div>
 
               <div className="lg:col-span-7 flex flex-col justify-between gap-5">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#E4E4E7] pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#0a2f8f]/20 pb-4">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#52525B]">
-                      <span>Puesto #{index + 1}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
+                      <span className="rounded bg-[#04134a] px-2.5 py-0.5 text-[#ffe600]">
+                        Puesto #{index + 1}
+                      </span>
                       {res.isWinner && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="text-[#E11D48] flex items-center gap-1">
-                            <Award className="h-3.5 w-3.5" />
-                            Ganador de ronda
-                          </span>
-                        </>
+                        <span className="inline-flex items-center gap-1 rounded bg-[#c80018] px-2.5 py-0.5 text-white">
+                          <Award className="h-3.5 w-3.5" />
+                          <span>Ganador de ronda</span>
+                        </span>
                       )}
                     </div>
-                    <h3 className="mt-1 font-display text-2xl font-extrabold text-[#18181B]">
+                    <h3 className="mt-2 font-display text-3xl uppercase text-[#04134a]">
                       {res.title}
                     </h3>
-                    <p className="text-sm font-semibold text-[#52525B]">
-                      Diseñado por <strong className="text-[#18181B]">{res.designerName}</strong>
+                    <p className="text-sm font-bold text-[#334155]">
+                      Diseñado por <strong className="text-[#c80018]">{res.designerName}</strong>
                     </p>
                   </div>
 
-                  <div className="rounded-xl border-2 border-[#18181B] bg-[#0D9488] px-4 py-2.5 text-right text-white">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-[#CCFBF1]">
+                  <div className="rounded-xl border-[3px] border-[#04134a] bg-[#0d9488] px-4 py-2.5 text-right text-white shadow-sm">
+                    <span className="block text-[11px] font-extrabold uppercase tracking-wider text-[#ccfbf1]">
                       Recaudado
                     </span>
-                    <span className="font-mono text-2xl font-bold tabular-nums">
+                    <span className="font-display text-3xl tabular-nums">
                       {formatMoney(res.totalRaised)}
                     </span>
                   </div>
@@ -127,38 +133,38 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
 
                 {/* Original Problem & Restriction Reveal */}
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF6EC] p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
-                      Problema original · Escrito por {res.problemAuthorName}
+                  <div className="rounded-xl border-2 border-[#0a2f8f]/30 bg-white p-3.5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#0a2f8f]">
+                      Problema · Por {res.problemAuthorName}
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#18181B]">“{res.problemText}”</p>
+                    <p className="mt-1 text-sm font-bold text-[#04134a]">“{res.problemText}”</p>
                   </div>
-                  <div className="rounded-xl border border-[#E4E4E7] bg-[#FAF6EC] p-3.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-[#52525B]">
-                      Restricción · Escrita por {res.restrictionAuthorName}
+                  <div className="rounded-xl border-2 border-[#0a2f8f]/30 bg-white p-3.5">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-[#c80018]">
+                      Restricción · Por {res.restrictionAuthorName}
                     </p>
-                    <p className="mt-1 text-sm font-bold text-[#18181B]">“{res.restrictionText}”</p>
+                    <p className="mt-1 text-sm font-bold text-[#04134a]">“{res.restrictionText}”</p>
                   </div>
                 </div>
 
                 {/* Investors Breakdown */}
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-[#0a2f8f] mb-2">
                     Inversiones recibidas
                   </p>
                   {res.investors.length === 0 ? (
-                    <p className="text-sm italic text-[#71717A]">
+                    <p className="text-sm italic font-bold text-[#475569]">
                       Ningún inversor apostó por este producto.
                     </p>
                   ) : (
-                    <div className="flex flex-wrap gap-3 text-sm">
+                    <div className="flex flex-wrap gap-2.5 text-sm">
                       {res.investors.map((inv) => (
                         <div
                           key={inv.investorId}
-                          className="inline-flex items-center gap-2 rounded-lg border border-[#18181B] bg-[#FAF6EC] px-3 py-1.5"
+                          className="inline-flex items-center gap-2 rounded-lg border-2 border-[#04134a] bg-white px-3 py-1.5 shadow-sm"
                         >
-                          <span className="font-bold text-[#18181B]">{inv.investorName}</span>
-                          <span className="font-mono font-bold tabular-nums text-[#0D9488]">
+                          <span className="font-bold text-[#04134a]">{inv.investorName}</span>
+                          <span className="font-mono font-extrabold tabular-nums text-[#0d9488]">
                             {formatMoney(inv.amount)}
                           </span>
                         </div>
@@ -173,25 +179,25 @@ export function RoundResultsPhase({ roomState, onNextRound }: RoundResultsPhaseP
       </section>
 
       {/* General Standings */}
-      <section className="rounded-2xl border-2 border-[#18181B] bg-white p-6 studio-shadow">
-        <div className="flex items-center gap-2 border-b border-[#E4E4E7] pb-3 mb-4">
-          <Users className="h-5 w-5 text-[#0D9488]" />
-          <h2 className="font-display text-xl font-extrabold text-[#18181B]">
+      <section className="rounded-2xl border-4 border-[#c9d2e3] tele-card-panel p-6 tele-tv-shadow">
+        <div className="flex items-center gap-2 border-b-2 border-[#0a2f8f]/20 pb-3 mb-4">
+          <Users className="h-5 w-5 text-[#c80018]" />
+          <h2 className="font-display text-2xl uppercase text-[#04134a]">
             Clasificación general acumulada
           </h2>
         </div>
 
-        <div className="divide-y divide-[#E4E4E7]">
+        <div className="divide-y divide-[#0a2f8f]/15">
           {sortedStandings.map((p, idx) => (
             <div key={p.id} className="flex items-center justify-between py-3 text-base">
               <div className="flex items-center gap-3">
-                <span className="font-mono text-sm font-bold text-[#52525B] w-6">#{idx + 1}</span>
-                <span className="font-bold text-[#18181B]">
+                <span className="font-mono text-sm font-extrabold text-[#0a2f8f] w-7">#{idx + 1}</span>
+                <span className="font-bold text-[#04134a]">
                   {p.name}
                   {p.id === roomState.me.id ? ' (Tú)' : ''}
                 </span>
               </div>
-              <span className="font-mono text-lg font-bold tabular-nums text-[#18181B]">
+              <span className="font-display text-2xl tabular-nums text-[#0d9488]">
                 {formatMoney(p.totalEarnings)}
               </span>
             </div>

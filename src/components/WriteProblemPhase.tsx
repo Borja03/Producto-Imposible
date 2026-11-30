@@ -65,19 +65,19 @@ export function WriteProblemPhase({
         progressText={`${readyCount}/${roomState.players.length} enviados`}
       />
 
-      <section className="rounded-2xl border-2 border-[#18181B] bg-white p-6 sm:p-8 studio-shadow">
+      <section className="rounded-2xl border-[6px] border-[#ffe600] tele-card-panel p-6 sm:p-8 tele-tv-shadow">
         {submitted ? (
           <div className="space-y-4 text-center py-4">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border-2 border-[#18181B] bg-[#0D9488] text-white">
-              <CheckCircle2 className="h-6 w-6" />
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-[#04134a] bg-[#0d9488] text-white shadow-md">
+              <CheckCircle2 className="h-7 w-7" />
             </div>
-            <h2 className="font-display text-2xl font-extrabold text-[#18181B]">
-              Problema enviado en secreto
+            <h2 className="font-display text-3xl uppercase text-[#04134a] animate-tele-slam">
+              ¡Problema enviado en secreto!
             </h2>
-            <div className="mx-auto max-w-xl rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] p-4 text-base font-semibold text-[#18181B]">
+            <div className="mx-auto max-w-xl rounded-xl border-[3px] border-[#0a2f8f] bg-white p-4 text-lg font-bold text-[#04134a]">
               “{text}”
             </div>
-            <p className="text-sm text-[#52525B] flex items-center justify-center gap-1.5">
+            <p className="text-sm font-bold text-[#0a2f8f] flex items-center justify-center gap-1.5">
               <Lock className="h-4 w-4" />
               <span>Esperando a que el resto de concursantes envíe su problema...</span>
             </p>
@@ -86,10 +86,10 @@ export function WriteProblemPhase({
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label htmlFor="problem-input" className="text-sm font-bold text-[#18181B]">
+                <label htmlFor="problem-input" className="text-sm font-extrabold uppercase text-[#04134a]">
                   Tu problema o necesidad imposible
                 </label>
-                <span className="font-mono text-xs font-bold tabular-nums text-[#52525B]">
+                <span className="rounded bg-[#04134a] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-[#ffe600]">
                   {text.length} / {maxLen}
                 </span>
               </div>
@@ -101,39 +101,39 @@ export function WriteProblemPhase({
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 placeholder="Ej. ¿Cómo lograr que los gatos paguen su propia comida?"
-                className="w-full rounded-xl border-2 border-[#18181B] bg-[#FAF6EC] p-4 text-lg font-semibold text-[#18181B] placeholder:text-[#71717A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#E11D48]"
+                className="w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white p-4 text-lg font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
               />
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="rounded-xl border-2 border-[#E11D48] bg-[#FFF1F2] px-4 py-3 text-sm font-semibold text-[#9F1239]"
+                className="rounded-xl border-2 border-[#c80018] bg-[#fff1f2] px-4 py-3 text-sm font-bold text-[#9f1239]"
               >
                 {error}
               </div>
             )}
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-[#52525B]">
+              <p className="text-xs font-bold text-[#334155]">
                 Se guarda automáticamente mientras escribes por si se agota el tiempo.
               </p>
               <button
                 type="submit"
-                className="studio-btn inline-flex h-12 items-center justify-center gap-2 rounded-xl border-2 border-[#18181B] bg-[#E11D48] px-6 text-base font-extrabold text-white studio-shadow-sm cursor-pointer whitespace-nowrap"
+                className="tele-btn tele-btn-red tele-shine-overlay inline-flex h-13 items-center justify-center gap-2 rounded-full px-7 font-display text-xl tracking-wide uppercase cursor-pointer whitespace-nowrap"
               >
                 <Send className="h-4 w-4" />
-                <span>Enviar problema</span>
+                <span>ENVIAR PROBLEMA</span>
               </button>
             </div>
 
-            <div className="border-t border-[#E4E4E7] pt-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#52525B] mb-2">
-                Inspiración rápida (escribe el tuyo propio)
+            <div className="border-t-2 border-[#0a2f8f]/15 pt-4">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-[#c80018] mb-2">
+                ★ Inspiración rápida de teletienda (escribe el tuyo propio)
               </p>
-              <ul className="grid gap-2 sm:grid-cols-2 text-xs text-[#3F3F46]">
+              <ul className="grid gap-2 sm:grid-cols-2 text-xs font-bold text-[#04134a]">
                 {INSPIRATION_EXAMPLES.map((ex) => (
-                  <li key={ex} className="rounded-lg border border-[#E4E4E7] bg-[#FAF6EC] px-3 py-2">
+                  <li key={ex} className="rounded-lg border-2 border-[#0a2f8f]/25 bg-white px-3 py-2">
                     {ex}
                   </li>
                 ))}
