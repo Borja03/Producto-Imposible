@@ -123,20 +123,47 @@ export class GameSocket {
   private open(announce: boolean): Promise<boolean> {
     return new Promise((resolve) => {
       if (!this.roomCode) return resolve(false);
-      const ws = new WebSocket(this.url(this.roomCode));
+      let ws: WebSocket;
+      try {
+        ws = new WebSocket(this.url(this.roomCode));
+      } catch {
+        return resolve(false);
+      }
       this.ws = ws;
       let settled = false;
 
+      const connectTimeout = setTimeout(() => {
+        if (settled) return;
+        settled = true;
+        if (this.ws === ws) {
+          this.ws = null;
+          this.connected = false;
+        }
+        try {
+          ws.close();
+        } catch {
+          // Ignore close errors
+        }
+        resolve(false);
+      }, 8000);
+
       ws.onopen = () => {
+        clearTimeout(connectTimeout);
+        if (settled) {
+          try {
+            ws.close();
+          } catch {
+            // Ignore
+          }
+          return;
+        }
         this.connected = true;
         this.retryDelay = 600;
         this.pingTimer = setInterval(() => {
           if (ws.readyState === WebSocket.OPEN) ws.send('ping');
         }, 25000);
-        if (!settled) {
-          settled = true;
-          resolve(true);
-        }
+        settled = true;
+        resolve(true);
         if (announce) this.fire('connect');
       };
 
@@ -157,6 +184,7 @@ export class GameSocket {
       };
 
       ws.onclose = () => {
+        clearTimeout(connectTimeout);
         if (this.ws !== ws) return; // conexión antigua (ya sustituida o cerrada a propósito)
         const wasConnected = this.connected;
         this.connected = false;

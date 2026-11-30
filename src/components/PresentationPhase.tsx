@@ -1,4 +1,5 @@
 import { ArrowRight, Mic } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { ClientRoomState } from '../types/game';
 import { sfx } from '../lib/sound';
 import { PosterCard } from './PosterCard';
@@ -18,6 +19,41 @@ export function PresentationPhase({
   onNextPresentation,
 }: PresentationPhaseProps) {
   const pres = roomState.presentationPhase;
+  const currentIndex = pres?.currentIndex ?? -1;
+  const shownIntroKeyRef = useRef<string>('');
+
+  const [introSecondsLeft, setIntroSecondsLeft] = useState<number>(() => {
+    const turnKey = `${currentIndex}-${roomState.phaseStartedAt}`;
+    shownIntroKeyRef.current = turnKey;
+    const elapsedMs = Date.now() + clockOffsetMs - roomState.phaseStartedAt;
+    return elapsedMs < 4500 ? 3 : 0;
+  });
+
+  useEffect(() => {
+    if (currentIndex < 0) return;
+    const turnKey = `${currentIndex}-${roomState.phaseStartedAt}`;
+    if (shownIntroKeyRef.current === turnKey) return;
+    shownIntroKeyRef.current = turnKey;
+    const elapsedMs = Date.now() + clockOffsetMs - roomState.phaseStartedAt;
+    setIntroSecondsLeft(elapsedMs < 4500 ? 3 : 0);
+  }, [currentIndex, roomState.phaseStartedAt, clockOffsetMs]);
+
+  useEffect(() => {
+    if (introSecondsLeft <= 0) return;
+    sfx.playTick();
+    const timer = window.setTimeout(() => {
+      setIntroSecondsLeft((prev) => {
+        const next = prev - 1;
+        if (next <= 0) {
+          sfx.playPhaseChange();
+          return 0;
+        }
+        return next;
+      });
+    }, 1000);
+    return () => window.clearTimeout(timer);
+  }, [introSecondsLeft]);
+
   if (!pres) return null;
 
   const currentPoster = pres.presentedPosters[pres.currentIndex];
@@ -25,6 +61,45 @@ export function PresentationPhase({
   const isPresenter = pres.currentPresenterId === roomState.me.id;
   const canAdvance = roomState.me.isAdmin || isPresenter;
   const isLast = pres.currentIndex + 1 >= pres.totalCount;
+
+  // 3-second Presenter Spotlight Countdown BEFORE showing the poster and starting the presentation
+  if (introSecondsLeft > 0) {
+    return (
+      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 flex flex-col items-center justify-center min-h-[70vh]">
+        <section className="w-full rounded-3xl border-[6px] border-[#ffe600] bg-[#16033a]/95 p-6 sm:p-10 text-center tele-tv-shadow space-y-6 animate-tele-slam">
+          <div className="inline-flex items-center gap-2 bg-[#c80018] px-4 py-1.5 text-sm sm:text-base font-extrabold uppercase tracking-wider text-white animate-tele-ribbon">
+            <Mic className="h-4 w-4" />
+            <span>
+              TURNO {pres.currentIndex + 1} DE {pres.totalCount} · ¡AL ESCENARIO!
+            </span>
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-[#dfe6f5]">
+              A continuación presenta su invento:
+            </p>
+            <h1 className="font-display text-5xl sm:text-7xl uppercase tracking-wide text-[#ffe600] tele-title-shadow animate-tele-hero">
+              {pres.currentPresenterName}
+            </h1>
+            {isPresenter && (
+              <span className="inline-block rounded-full bg-[#c80018] border-2 border-[#ffe600] px-4 py-1 text-sm font-extrabold uppercase tracking-wider text-white">
+                ¡PREPÁRATE, ES TU TURNO!
+              </span>
+            )}
+          </div>
+
+          <div className="pt-2 flex flex-col items-center gap-2">
+            <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ffe600]">
+              Su cartel sale en directo en...
+            </p>
+            <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#ffe600] bg-[#04134a] font-display text-6xl text-[#ffe600] tele-title-shadow-sm animate-tele-urgent">
+              {introSecondsLeft}
+            </div>
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
@@ -46,7 +121,7 @@ export function PresentationPhase({
         </div>
       )}
 
-      {/* Live Infomercial Stage inspired by Reference Page 2 */}
+      {/* Live Infomercial Stage */}
       <section className="rounded-2xl border-4 border-[#ffe600] bg-[#16033a]/85 p-5 sm:p-8 text-white tele-tv-shadow">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* Left: Featured Product TV Screen */}
