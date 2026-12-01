@@ -1,15 +1,16 @@
 import { X } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
+import { useI18n } from '../lib/i18n';
 import { LEGAL } from './config';
 
 export type LegalDoc = 'aviso' | 'privacidad' | 'cookies' | 'condiciones' | 'licencias';
 
-export const LEGAL_DOCS: Array<{ id: LegalDoc; label: string }> = [
-  { id: 'aviso', label: 'Aviso legal' },
-  { id: 'privacidad', label: 'Privacidad' },
-  { id: 'cookies', label: 'Cookies' },
-  { id: 'condiciones', label: 'Condiciones de uso' },
-  { id: 'licencias', label: 'Licencias' },
+export const LEGAL_DOCS: Array<{ id: LegalDoc; label: string; labelEn: string }> = [
+  { id: 'aviso', label: 'Aviso legal', labelEn: 'Legal Notice' },
+  { id: 'privacidad', label: 'Privacidad', labelEn: 'Privacy' },
+  { id: 'cookies', label: 'Cookies', labelEn: 'Cookies' },
+  { id: 'condiciones', label: 'Condiciones de uso', labelEn: 'Terms of Use' },
+  { id: 'licencias', label: 'Licencias', labelEn: 'Licenses' },
 ];
 
 function S({ title, children }: { title: string; children: ReactNode }) {
@@ -220,6 +221,9 @@ interface LegalModalProps {
 }
 
 export function LegalModal({ doc, onSelect, onClose }: LegalModalProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
+
   useEffect(() => {
     if (!doc) return;
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -235,16 +239,18 @@ export function LegalModal({ doc, onSelect, onClose }: LegalModalProps) {
       <div
         role="dialog"
         aria-modal="true"
-        aria-label={current.label}
+        aria-label={isEn ? current.labelEn : current.label}
         className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-2xl border-[6px] border-[#ffe600] tele-card-panel tele-tv-shadow"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3 border-b-2 border-[#0a2f8f]/20 px-5 py-3">
-          <h2 className="font-display text-2xl uppercase text-[#c80018]">{current.label}</h2>
+          <h2 className="font-display text-2xl uppercase text-[#c80018]">
+            {isEn ? current.labelEn : current.label}
+          </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Cerrar"
+            aria-label={isEn ? 'Close' : 'Cerrar'}
             className="tele-btn tele-btn-chrome cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full"
           >
             <X className="h-5 w-5" />
@@ -260,13 +266,20 @@ export function LegalModal({ doc, onSelect, onClose }: LegalModalProps) {
                 d.id === doc ? 'bg-[#04134a] text-[#ffe600]' : 'bg-white text-[#04134a] hover:bg-[#dfe6f5]'
               }`}
             >
-              {d.label}
+              {isEn ? d.labelEn : d.label}
             </button>
           ))}
         </nav>
         <div key={doc} className="space-y-5 overflow-y-auto px-5 py-4 text-sm leading-relaxed text-[#1e293b]">
+          {isEn && (
+            <p className="rounded-lg border border-[#0a2f8f]/30 bg-white px-3 py-2 text-xs font-bold text-[#0a2f8f]">
+              Official legal notice below is provided in Spanish under Spanish law. Summary: free game with no accounts, no ads, and rooms auto-delete after {LEGAL.horasConservacion}h of inactivity.
+            </p>
+          )}
           <Content doc={doc} />
-          <p className="text-xs font-bold text-[#0a2f8f]">Última actualización: {LEGAL.actualizado}.</p>
+          <p className="text-xs font-bold text-[#0a2f8f]">
+            {isEn ? 'Last updated:' : 'Última actualización:'} {LEGAL.actualizado}.
+          </p>
         </div>
       </div>
     </div>

@@ -18,11 +18,12 @@ import {
   loadSession,
   saveSession,
 } from './lib/socket';
+import { useI18n } from './lib/i18n';
 import { LEGAL_DOCS, LegalModal, type LegalDoc } from './legal/LegalModal';
 import { sfx } from './lib/sound';
 import type { ClientRoomState, GameConfig, GamePhase } from './types/game';
 
-const TICKER_ITEMS = [
+const TICKER_ITEMS_ES = [
   '1. ESCRIBE UN PROBLEMA ABSURDO',
   '2. PONLE UNA TRABA IMPOSIBLE',
   '3. DISEÑA EL ANUNCIO EN DIRECTO',
@@ -32,7 +33,19 @@ const TICKER_ITEMS = [
   'SIN REGISTROS · SIN DESCARGAS · HASTA 12 CONCURSANTES',
 ];
 
+const TICKER_ITEMS_EN = [
+  '1. INVENT AN ABSURD PROBLEM',
+  '2. ADD AN IMPOSSIBLE TWIST',
+  '3. DESIGN THE TV AD LIVE',
+  '4. PITCH IT TO THE HIGHEST BIDDER!',
+  'BUT WAIT, THERE’S MORE!',
+  'CALL NOW FOR RECORD-BREAKING INVESTMENT!',
+  'NO SIGN-UPS · NO DOWNLOADS · UP TO 12 CONTESTANTS',
+];
+
 export default function App() {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const [roomState, setRoomState] = useState<ClientRoomState | null>(null);
   const [clockOffsetMs, setClockOffsetMs] = useState(0);
   const [socketConnected, setSocketConnected] = useState(true);
@@ -343,12 +356,18 @@ export default function App() {
 
   const tickerBadge =
     roomState?.phase === 'PRESENTING' || roomState?.phase === 'INVESTING'
-      ? '¡LLAMA YA!'
-      : 'OFERTÓN';
+      ? isEn
+        ? 'CALL NOW!'
+        : '¡LLAMA YA!'
+      : isEn
+        ? 'HOT DEAL'
+        : 'OFERTÓN';
 
   const tickerText = roomState?.presentationPhase
-    ? `PRESENTANDO AHORA: ${roomState.presentationPhase.currentPresenterName.toUpperCase()} ★ PREPARA LA CARTERA: LUEGO TOCA INVERTIR ★ ¡PERO ESPERA, AÚN HAY MÁS! ★`
-    : `${TICKER_ITEMS.join(' ★ ')} ★`;
+    ? isEn
+      ? `NOW PITCHING: ${roomState.presentationPhase.currentPresenterName.toUpperCase()} ★ GET YOUR WALLET READY: INVESTING IS NEXT ★ BUT WAIT, THERE’S MORE! ★`
+      : `PRESENTANDO AHORA: ${roomState.presentationPhase.currentPresenterName.toUpperCase()} ★ PREPARA LA CARTERA: LUEGO TOCA INVERTIR ★ ¡PERO ESPERA, AÚN HAY MÁS! ★`
+    : `${(isEn ? TICKER_ITEMS_EN : TICKER_ITEMS_ES).join(' ★ ')} ★`;
 
   return (
     <div
@@ -375,7 +394,11 @@ export default function App() {
           className="relative z-20 border-b-4 border-[#ffe600] bg-[#c80018] px-4 py-2.5 text-center text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2"
         >
           <WifiOff className="h-4 w-4 shrink-0" />
-          <span>SEÑAL DE TELETIENDA INTERRUMPIDA. Reconectando automáticamente con el estudio...</span>
+          <span>
+            {isEn
+              ? 'BROADCAST SIGNAL LOST. Reconnecting to the studio...'
+              : 'SEÑAL DE TELETIENDA INTERRUMPIDA. Reconectando automáticamente con el estudio...'}
+          </span>
         </div>
       )}
 
@@ -410,7 +433,7 @@ export default function App() {
             }}
             className="cursor-pointer underline underline-offset-2 hover:text-[#ffe600] transition-colors"
           >
-            {d.label}
+            {isEn ? d.labelEn : d.label}
           </button>
         ))}
       </footer>

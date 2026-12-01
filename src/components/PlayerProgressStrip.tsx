@@ -1,4 +1,5 @@
 import { CheckCircle2, Clock, WifiOff } from 'lucide-react';
+import { useI18n } from '../lib/i18n';
 import type { PublicPlayer } from '../types/game';
 
 interface PlayerProgressStripProps {
@@ -7,14 +8,18 @@ interface PlayerProgressStripProps {
 }
 
 export function PlayerProgressStrip({ players, myId }: PlayerProgressStripProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
+
   return (
     <section className="rounded-2xl border-4 border-[#c9d2e3] tele-card-panel p-4 sm:p-5 tele-tv-shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#0a2f8f]/20">
         <h2 className="font-display text-base sm:text-lg uppercase tracking-wide text-[#04134a]">
-          Concursantes en el plató
+          {isEn ? 'Contestants in the studio' : 'Concursantes en el plató'}
         </h2>
         <span className="rounded-full bg-[#04134a] px-3 py-1 font-mono text-xs font-extrabold tabular-nums text-[#ffe600]">
-          {players.filter((p) => p.hasSubmitted).length} / {players.length} listos
+          {players.filter((p) => p.hasSubmitted).length} / {players.length}{' '}
+          {isEn ? 'ready' : 'listos'}
         </span>
       </div>
 
@@ -34,7 +39,7 @@ export function PlayerProgressStrip({ players, myId }: PlayerProgressStripProps)
             >
               <span className="font-bold truncate">
                 {p.name}
-                {p.id === myId ? ' (Tú)' : ''}
+                {p.id === myId ? (isEn ? ' (You)' : ' (Tú)') : ''}
               </span>
               <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase shrink-0">
                 {!p.connected ? (
@@ -45,12 +50,12 @@ export function PlayerProgressStrip({ players, myId }: PlayerProgressStripProps)
                 ) : done ? (
                   <>
                     <CheckCircle2 className="h-3.5 w-3.5 text-[#0d9488]" />
-                    <span>Listo</span>
+                    <span>{isEn ? 'Ready' : 'Listo'}</span>
                   </>
                 ) : (
                   <>
                     <Clock className="h-3.5 w-3.5 text-[#c80018]" />
-                    <span className="text-[#0a2f8f]">Creando</span>
+                    <span className="text-[#0a2f8f]">{isEn ? 'Creating' : 'Creando'}</span>
                   </>
                 )}
               </span>

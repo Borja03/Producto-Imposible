@@ -1,8 +1,8 @@
 import { Banknote, CheckCircle2, Lock, RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
-import type { ClientRoomState } from '../types/game';
-import { formatMoney } from '../types/game';
+import { useI18n } from '../lib/i18n';
 import { sfx } from '../lib/sound';
+import { formatMoney, type ClientRoomState } from '../types/game';
 import { PlayerProgressStrip } from './PlayerProgressStrip';
 import { PosterCard } from './PosterCard';
 import { TimerBanner } from './TimerBanner';
@@ -20,6 +20,8 @@ export function InvestorPhase({
   error,
   onSubmitInvestments,
 }: InvestorPhaseProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const phase = roomState.investingPhase;
   const [allocations, setAllocations] = useState<Record<string, number>>(() => {
     return phase?.myAllocations ? { ...phase.myAllocations } : {};
@@ -31,12 +33,7 @@ export function InvestorPhase({
     }
   }, [phase?.confirmed, phase?.myAllocations]);
 
-  if (!phase) return null;
-
-  const confirmed = phase.confirmed;
-  const budget = phase.initialBudget;
   const myId = roomState.me.id;
-
   const totalAllocated = useMemo(() => {
     return Object.entries(allocations).reduce((acc, [id, amt]) => {
       if (id === myId) return acc;
@@ -44,6 +41,10 @@ export function InvestorPhase({
     }, 0);
   }, [allocations, myId]);
 
+  if (!phase) return null;
+
+  const confirmed = phase.confirmed;
+  const budget = phase.initialBudget;
   const remaining = budget - totalAllocated;
   const isExact = remaining === 0;
   const confirmedCount = roomState.players.filter((p) => p.hasSubmitted).length;
@@ -87,12 +88,24 @@ export function InvestorPhase({
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
       <TimerBanner
-        roundLabel={`Ronda ${roomState.currentRound} de ${roomState.config.rounds}`}
-        phaseTitle="Fase 6: Mesa de inversores"
-        instruction="Reparte todo tu presupuesto entre los productos que quieras (excepto el tuyo). Las inversiones son secretas hasta que todos confirmen."
+        roundLabel={
+          isEn
+            ? `Round ${roomState.currentRound} of ${roomState.config.rounds}`
+            : `Ronda ${roomState.currentRound} de ${roomState.config.rounds}`
+        }
+        phaseTitle={isEn ? 'Phase 6: Investor Desk' : 'Fase 6: Mesa de inversores'}
+        instruction={
+          isEn
+            ? 'Invest your entire budget across any rival products you like (never your own). Investments stay secret until everyone locks in.'
+            : 'Reparte todo tu presupuesto entre los productos que quieras (excepto el tuyo). Las inversiones son secretas hasta que todos confirmen.'
+        }
         phaseEndsAt={roomState.phaseEndsAt}
         clockOffsetMs={clockOffsetMs}
-        progressText={`${confirmedCount}/${roomState.players.length} han invertido`}
+        progressText={
+          isEn
+            ? `${confirmedCount}/${roomState.players.length} invested`
+            : `${confirmedCount}/${roomState.players.length} han invertido`
+        }
       />
 
       {/* TV Game Show Budget Ledger */}
@@ -101,30 +114,30 @@ export function InvestorPhase({
           <div className="flex flex-wrap items-center gap-6 sm:gap-10">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9d2e3]">
-                Presupuesto inicial
+                {isEn ? 'Starting budget' : 'Presupuesto inicial'}
               </p>
               <p className="font-display text-3xl sm:text-4xl tabular-nums text-white">
-                {formatMoney(budget)}
+                {formatMoney(budget, lang)}
               </p>
             </div>
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9d2e3]">
-                Invertido
+                {isEn ? 'Invested' : 'Invertido'}
               </p>
               <p className="font-display text-3xl sm:text-4xl tabular-nums text-[#ffe600]">
-                {formatMoney(totalAllocated)}
+                {formatMoney(totalAllocated, lang)}
               </p>
             </div>
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#c9d2e3]">
-                Por asignar
+                {isEn ? 'Remaining' : 'Por asignar'}
               </p>
               <p
                 className={`font-display text-3xl sm:text-4xl tabular-nums ${
                   isExact ? 'text-[#2dd4bf]' : 'text-[#ff5268]'
                 }`}
               >
-                {formatMoney(remaining)}
+                {formatMoney(remaining, lang)}
               </p>
             </div>
           </div>
@@ -137,7 +150,7 @@ export function InvestorPhase({
                 className="tele-btn tele-btn-chrome inline-flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-extrabold cursor-pointer whitespace-nowrap"
               >
                 <RotateCcw className="h-4 w-4" />
-                <span>Reiniciar</span>
+                <span>{isEn ? 'Reset' : 'Reiniciar'}</span>
               </button>
               <form onSubmit={handleConfirm}>
                 <button
@@ -146,14 +159,16 @@ export function InvestorPhase({
                   className="tele-btn tele-btn-gold tele-shine-overlay inline-flex h-13 items-center gap-2 rounded-full px-7 font-display text-xl tracking-wide uppercase disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
                 >
                   <Banknote className="h-5 w-5" />
-                  <span>CONFIRMAR INVERSIONES</span>
+                  <span>{isEn ? 'LOCK INVESTMENTS' : 'CONFIRMAR INVERSIONES'}</span>
                 </button>
               </form>
             </div>
           ) : (
             <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#2dd4bf] bg-[#0d9488]/30 px-5 py-2.5 text-sm font-extrabold text-[#99f6e4]">
               <CheckCircle2 className="h-5 w-5 shrink-0" />
-              <span>¡Pedido confirmado en secreto!</span>
+              <span>
+                {isEn ? 'Order secretly confirmed!' : '¡Pedido confirmado en secreto!'}
+              </span>
             </div>
           )}
         </div>
@@ -190,7 +205,9 @@ export function InvestorPhase({
               {isMine ? (
                 <div className="flex items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#0a2f8f]/50 bg-white/80 px-4 py-3.5 text-sm font-extrabold text-[#0a2f8f]">
                   <Lock className="h-4 w-4 shrink-0" />
-                  <span>Tu producto (inversión bloqueada)</span>
+                  <span>
+                    {isEn ? 'Your product (investment locked)' : 'Tu producto (inversión bloqueada)'}
+                  </span>
                 </div>
               ) : (
                 <div className="space-y-3 rounded-xl border-[3px] border-[#04134a] bg-white p-3.5">
@@ -199,7 +216,7 @@ export function InvestorPhase({
                       htmlFor={`invest-${product.designerId}`}
                       className="text-xs font-extrabold uppercase tracking-wider text-[#04134a]"
                     >
-                      Tu inversión
+                      {isEn ? 'Your bid' : 'Tu inversión'}
                     </label>
                     <div className="flex items-center gap-1.5">
                       <input
@@ -241,7 +258,7 @@ export function InvestorPhase({
                         onClick={() => allocateAllRemaining(product.designerId)}
                         className="h-9 rounded-lg border-2 border-[#04134a] bg-[#0d9488] text-xs font-extrabold text-white hover:bg-[#0f766e] disabled:opacity-40 cursor-pointer"
                       >
-                        Todo
+                        {isEn ? 'All' : 'Todo'}
                       </button>
                       <button
                         type="button"
@@ -252,7 +269,7 @@ export function InvestorPhase({
                         }}
                         className="h-9 rounded-lg border-2 border-[#04134a] bg-white text-xs font-extrabold text-[#c80018] hover:bg-[#fff1f2] disabled:opacity-40 cursor-pointer"
                       >
-                        Cero
+                        {isEn ? 'Zero' : 'Cero'}
                       </button>
                     </div>
                   )}

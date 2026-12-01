@@ -132,6 +132,9 @@ export interface ClientRoomState {
   };
 }
 
-export function formatMoney(amount: number): string {
+export function formatMoney(amount: number, lang: 'es' | 'en' = 'es'): string {
+  if (lang === 'en') {
+    return `€${amount.toLocaleString('en-US')}`;
+  }
   return `${amount.toLocaleString('es-ES')} €`;
 }

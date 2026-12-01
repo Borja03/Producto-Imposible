@@ -1,7 +1,8 @@
 import { ArrowRight, Mic } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import type { ClientRoomState } from '../types/game';
+import { useI18n } from '../lib/i18n';
 import { sfx } from '../lib/sound';
+import type { ClientRoomState } from '../types/game';
 import { PosterCard } from './PosterCard';
 import { TimerBanner } from './TimerBanner';
 
@@ -18,6 +19,8 @@ export function PresentationPhase({
   error,
   onNextPresentation,
 }: PresentationPhaseProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const pres = roomState.presentationPhase;
   const currentIndex = pres?.currentIndex ?? -1;
   const shownIntroKeyRef = useRef<string>('');
@@ -70,27 +73,29 @@ export function PresentationPhase({
           <div className="inline-flex items-center gap-2 bg-[#c80018] px-4 py-1.5 text-sm sm:text-base font-extrabold uppercase tracking-wider text-white animate-tele-ribbon">
             <Mic className="h-4 w-4" />
             <span>
-              TURNO {pres.currentIndex + 1} DE {pres.totalCount} · ¡AL ESCENARIO!
+              {isEn
+                ? `TURN ${pres.currentIndex + 1} OF ${pres.totalCount} · TO THE STAGE!`
+                : `TURNO ${pres.currentIndex + 1} DE ${pres.totalCount} · ¡AL ESCENARIO!`}
             </span>
           </div>
 
           <div className="space-y-3">
             <p className="text-sm sm:text-base font-extrabold uppercase tracking-widest text-[#dfe6f5]">
-              A continuación presenta su invento:
+              {isEn ? 'Up next pitching their invention:' : 'A continuación presenta su invento:'}
             </p>
             <h1 className="font-display text-5xl sm:text-7xl uppercase tracking-wide text-[#ffe600] tele-title-shadow animate-tele-hero">
               {pres.currentPresenterName}
             </h1>
             {isPresenter && (
               <span className="inline-block rounded-full bg-[#c80018] border-2 border-[#ffe600] px-4 py-1 text-sm font-extrabold uppercase tracking-wider text-white">
-                ¡PREPÁRATE, ES TU TURNO!
+                {isEn ? 'GET READY, IT’S YOUR TURN!' : '¡PREPÁRATE, ES TU TURNO!'}
               </span>
             )}
           </div>
 
           <div className="pt-2 flex flex-col items-center gap-2">
             <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#ffe600]">
-              Su cartel sale en directo en...
+              {isEn ? 'Their poster goes live in...' : 'Su cartel sale en directo en...'}
             </p>
             <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#ffe600] bg-[#04134a] font-display text-6xl text-[#ffe600] tele-title-shadow-sm animate-tele-urgent">
               {introSecondsLeft}
@@ -104,12 +109,24 @@ export function PresentationPhase({
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
       <TimerBanner
-        roundLabel={`Ronda ${roomState.currentRound} de ${roomState.config.rounds}`}
-        phaseTitle="Fase 5: Defensa en directo"
-        instruction="Cada inventor defiende su producto ante los inversores. Escucha bien los argumentos antes de abrir la chequera."
+        roundLabel={
+          isEn
+            ? `Round ${roomState.currentRound} of ${roomState.config.rounds}`
+            : `Ronda ${roomState.currentRound} de ${roomState.config.rounds}`
+        }
+        phaseTitle={isEn ? 'Phase 5: Live TV Pitch' : 'Fase 5: Defensa en directo'}
+        instruction={
+          isEn
+            ? 'Each inventor pitches their product to the investors. Listen closely before opening your checkbook.'
+            : 'Cada inventor defiende su producto ante los inversores. Escucha bien los argumentos antes de abrir la chequera.'
+        }
         phaseEndsAt={roomState.phaseEndsAt}
         clockOffsetMs={clockOffsetMs}
-        progressText={`Producto ${pres.currentIndex + 1} de ${pres.totalCount}`}
+        progressText={
+          isEn
+            ? `Product ${pres.currentIndex + 1} of ${pres.totalCount}`
+            : `Producto ${pres.currentIndex + 1} de ${pres.totalCount}`
+        }
       />
 
       {error && (
@@ -142,24 +159,26 @@ export function PresentationPhase({
           {/* Right: Live Infomercial Callouts & Controls */}
           <div className="lg:col-span-5 flex flex-col gap-5">
             <div className="bg-[#c80018] px-5 py-3 text-center font-display text-2xl sm:text-3xl uppercase tracking-wide text-white shadow-lg animate-tele-ribbon">
-              ¡PERO ESPERA, AÚN HAY MÁS!
+              {isEn ? 'BUT WAIT, THERE’S MORE!' : '¡PERO ESPERA, AÚN HAY MÁS!'}
             </div>
 
             <div className="rounded-2xl border-4 border-[#ffe600] bg-[#04134a] p-5 text-center space-y-2 shadow-lg">
               <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#ffe600]">
                 <Mic className="h-4 w-4 text-[#c80018]" />
-                <span>EN EL ESCENARIO AHORA MISMO</span>
+                <span>{isEn ? 'ON STAGE RIGHT NOW' : 'EN EL ESCENARIO AHORA MISMO'}</span>
               </div>
               <h2 className="font-display text-4xl sm:text-5xl uppercase tracking-wide text-[#ffe600] tele-title-shadow-sm animate-tele-slam">
                 {pres.currentPresenterName}
               </h2>
               {isPresenter && (
                 <span className="inline-block rounded-full bg-[#c80018] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-white">
-                  ¡ES TU TURNO EN DIRECTO!
+                  {isEn ? 'YOU ARE LIVE ON AIR!' : '¡ES TU TURNO EN DIRECTO!'}
                 </span>
               )}
               <p className="pt-1 text-sm font-bold text-[#dfe6f5]">
-                Defiende este invento como si tu vida dependiera de ello. ¡Luego toca invertir!
+                {isEn
+                  ? 'Pitch this invention like your life depends on it. Investing comes next!'
+                  : 'Defiende este invento como si tu vida dependiera de ello. ¡Luego toca invertir!'}
               </p>
             </div>
 
@@ -172,7 +191,15 @@ export function PresentationPhase({
                 }}
                 className="tele-btn tele-btn-gold tele-shine-overlay inline-flex h-16 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-2xl tracking-wide uppercase cursor-pointer whitespace-nowrap"
               >
-                <span>{isLast ? 'TERMINAR E IR A INVERTIR' : 'SIGUIENTE PRODUCTO'}</span>
+                <span>
+                  {isLast
+                    ? isEn
+                      ? 'FINISH & GO INVEST'
+                      : 'TERMINAR E IR A INVERTIR'
+                    : isEn
+                      ? 'NEXT PRODUCT'
+                      : 'SIGUIENTE PRODUCTO'}
+                </span>
                 <ArrowRight className="h-6 w-6 shrink-0" />
               </button>
             )}
@@ -184,10 +211,10 @@ export function PresentationPhase({
         <section className="space-y-4">
           <div className="flex items-center justify-between border-b-2 border-[#ffe600]/40 pb-2">
             <h3 className="font-display text-2xl uppercase tracking-wide text-[#ffe600] tele-title-shadow-sm">
-              Productos ya presentados en esta ronda
+              {isEn ? 'Products already pitched this round' : 'Productos ya presentados en esta ronda'}
             </h3>
             <span className="rounded-full bg-[#04134a] border border-[#ffe600] px-3 py-1 font-mono text-xs font-bold text-[#ffe600]">
-              {previousPosters.length} vistos
+              {isEn ? `${previousPosters.length} seen` : `${previousPosters.length} vistos`}
             </span>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

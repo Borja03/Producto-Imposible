@@ -1,4 +1,5 @@
 import { Image as ImageIcon } from 'lucide-react';
+import { useI18n } from '../lib/i18n';
 
 interface PosterCardProps {
   title: string;
@@ -19,6 +20,9 @@ export function PosterCard({
   compact = false,
   highlight = false,
 }: PosterCardProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
+
   return (
     <article
       className={`flex flex-col overflow-hidden rounded-2xl bg-white tele-tv-shadow ${
@@ -29,11 +33,11 @@ export function PosterCard({
     >
       <div className="border-b-2 border-[#04134a] bg-[#c80018] px-4 py-1.5 flex items-center justify-between gap-2 text-white">
         <span className="font-display text-xs sm:text-sm uppercase tracking-wider truncate">
-          ★ OFERTA TELETIENDA ★
+          {isEn ? '★ TV SHOP SPECIAL ★' : '★ OFERTA TELETIENDA ★'}
         </span>
         {designerName && (
           <span className="rounded bg-[#04134a] px-2 py-0.5 font-mono text-[11px] font-bold text-[#ffe600] truncate">
-            Por {designerName}
+            {isEn ? `By ${designerName}` : `Por ${designerName}`}
           </span>
         )}
       </div>
@@ -42,14 +46,16 @@ export function PosterCard({
         {imageData ? (
           <img
             src={imageData}
-            alt={title || 'Dibujo del producto'}
+            alt={title || (isEn ? 'Product drawing' : 'Dibujo del producto')}
             className="h-full w-full object-contain bg-white"
             referrerPolicy="no-referrer"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[#eef2fb] p-4 text-center text-[#3d4a66]">
             <ImageIcon className="h-8 w-8" />
-            <span className="text-xs font-bold">[ Dibujo del jugador ]</span>
+            <span className="text-xs font-bold">
+              {isEn ? '[ Player artwork ]' : '[ Dibujo del jugador ]'}
+            </span>
           </div>
         )}
       </div>
@@ -61,7 +67,7 @@ export function PosterCard({
               compact ? 'text-xl sm:text-2xl' : 'text-3xl sm:text-4xl'
             } ${highlight ? 'animate-tele-slam' : ''}`}
           >
-            {title || 'PRODUCTO SIN NOMBRE'}
+            {title || (isEn ? 'UNNAMED PRODUCT' : 'PRODUCTO SIN NOMBRE')}
           </h3>
           {slogan && (
             <p

@@ -30,6 +30,7 @@ import {
   type FormEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import { useI18n } from '../lib/i18n';
 import type { ClientRoomState } from '../types/game';
 import { sfx } from '../lib/sound';
 import { PlayerProgressStrip } from './PlayerProgressStrip';
@@ -95,10 +96,10 @@ const PALETTE = [
 ];
 
 const BRUSH_SIZES = [
-  { label: 'Fino', size: 4 },
-  { label: 'Medio', size: 8 },
-  { label: 'Grueso', size: 15 },
-  { label: 'Brocha', size: 26 },
+  { labelEs: 'Fino', labelEn: 'Fine', size: 4 },
+  { labelEs: 'Medio', labelEn: 'Med', size: 8 },
+  { labelEs: 'Grueso', labelEn: 'Thick', size: 15 },
+  { labelEs: 'Brocha', labelEn: 'Bold', size: 26 },
 ];
 
 const CANVAS_W = 800;
@@ -247,6 +248,8 @@ export function PosterEditorPhase({
   onAutoSave,
   onSubmit,
 }: PosterEditorPhaseProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const phaseData = roomState.designPhase;
   const submitted = Boolean(phaseData?.poster.submitted);
 
@@ -450,12 +453,14 @@ export function PosterEditorPhase({
     img.onerror = () => {
       setImageLoading(false);
       setImageError(
-        'No se pudo cargar esa URL directamente (el sitio bloquea su uso en lienzo). Prueba a darle clic derecho -> "Copiar imagen" y pulsa Ctrl+V aquí, o sube una imagen.'
+        isEn
+          ? 'Could not load that URL directly (the site blocks canvas embedding). Right-click -> "Copy image" and press Ctrl+V here, or upload a file.'
+          : 'No se pudo cargar esa URL directamente (el sitio bloquea su uso en lienzo). Prueba a darle clic derecho -> "Copiar imagen" y pulsa Ctrl+V aquí, o sube una imagen.'
       );
     };
 
     img.src = trimmed;
-  }, []);
+  }, [isEn]);
 
   // Support Ctrl+V / Cmd+V pasting of images or image URLs anywhere in the editor
   useEffect(() => {
@@ -501,7 +506,11 @@ export function PosterEditorPhase({
     sfx.playClick();
     setImageError(null);
     if (!navigator.clipboard?.read) {
-      setImageError('Usa Ctrl+V (o Cmd+V en Mac) para pegar directamente una imagen copiada de internet.');
+      setImageError(
+        isEn
+          ? 'Use Ctrl+V (or Cmd+V on Mac) to directly paste a copied image from the web.'
+          : 'Usa Ctrl+V (o Cmd+V en Mac) para pegar directamente una imagen copiada de internet.'
+      );
       return;
     }
     try {
@@ -528,9 +537,17 @@ export function PosterEditorPhase({
           }
         }
       }
-      setImageError('No hay ninguna imagen ni URL de imagen en tu portapapeles.');
+      setImageError(
+        isEn
+          ? 'No image or image URL found in your clipboard.'
+          : 'No hay ninguna imagen ni URL de imagen en tu portapapeles.'
+      );
     } catch {
-      setImageError('Pulsa Ctrl+V directamente en la pantalla para pegar tu imagen copiada.');
+      setImageError(
+        isEn
+          ? 'Press Ctrl+V directly on the screen to paste your copied image.'
+          : 'Pulsa Ctrl+V directamente en la pantalla para pegar tu imagen copiada.'
+      );
     }
   };
 
@@ -784,7 +801,9 @@ export function PosterEditorPhase({
       triggerAutoSave(data);
     } catch {
       setImageError(
-        'No se pudo incrustar esa imagen por restricciones de seguridad del sitio externo. Copia la imagen y pégala con Ctrl+V.'
+        isEn
+          ? 'Could not stamp that image due to external site CORS restrictions. Copy the image and paste with Ctrl+V.'
+          : 'No se pudo incrustar esa imagen por restricciones de seguridad del sitio externo. Copia la imagen y pégala con Ctrl+V.'
       );
       setPendingImage(null);
     }
@@ -894,13 +913,15 @@ export function PosterEditorPhase({
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 flex flex-col items-center justify-center min-h-[70vh]">
         <section className="w-full rounded-3xl border-[6px] border-[#ffe600] bg-[#16033a]/95 p-6 sm:p-10 text-center tele-tv-shadow space-y-6 animate-tele-slam">
           <div className="inline-block bg-[#c80018] px-4 py-1.5 text-sm sm:text-base font-extrabold uppercase tracking-wider text-white animate-tele-ribbon">
-            ¡RONDA {roomState.currentRound} DE {roomState.config.rounds} · TU RETO SECRETO!
+            {isEn
+              ? `ROUND ${roomState.currentRound} OF ${roomState.config.rounds} · YOUR SECRET CHALLENGE!`
+              : `¡RONDA ${roomState.currentRound} DE ${roomState.config.rounds} · TU RETO SECRETO!`}
           </div>
 
           <div className="space-y-5 text-left">
             <div className="rounded-2xl border-4 border-[#04134a] bg-[#ffe600] p-5 sm:p-6 text-[#16033a] shadow-lg">
               <p className="inline-block bg-[#04134a] px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-[#ffe600] mb-2">
-                TU PRODUCTO / PROBLEMA A RESOLVER
+                {isEn ? 'YOUR PRODUCT / PROBLEM TO SOLVE' : 'TU PRODUCTO / PROBLEMA A RESOLVER'}
               </p>
               <p className="font-display text-3xl sm:text-5xl uppercase leading-tight text-[#16033a]">
                 “{phaseData?.assignedProblemText}”
@@ -909,7 +930,7 @@ export function PosterEditorPhase({
 
             <div className="rounded-2xl border-4 border-[#ffe600] bg-[#c80018] p-5 sm:p-6 text-white shadow-lg">
               <p className="inline-block bg-[#ffe600] px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-[#04134a] mb-2">
-                TU LIMITACIÓN OBLIGATORIA
+                {isEn ? 'YOUR MANDATORY CONSTRAINT' : 'TU LIMITACIÓN OBLIGATORIA'}
               </p>
               <p className="font-display text-3xl sm:text-5xl uppercase leading-tight text-white">
                 “{phaseData?.assignedRestrictionText}”
@@ -919,7 +940,7 @@ export function PosterEditorPhase({
 
           <div className="pt-2 flex flex-col items-center gap-2">
             <p className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#dfe6f5]">
-              El cronómetro para pintar empieza en...
+              {isEn ? 'Drawing timer starts in...' : 'El cronómetro para pintar empieza en...'}
             </p>
             <div className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-[#ffe600] bg-[#04134a] font-display text-6xl text-[#ffe600] tele-title-shadow-sm animate-tele-urgent">
               {introSecondsLeft}
@@ -935,19 +956,31 @@ export function PosterEditorPhase({
   return (
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 space-y-6">
       <TimerBanner
-        roundLabel={`Ronda ${roomState.currentRound} de ${roomState.config.rounds}`}
-        phaseTitle="Fase 3 y 4: Diseña tu cartel publicitario"
-        instruction="Dibuja el producto, usa formas, relleno o pega imágenes de internet, y ponle nombre comercial, eslogan y descripción."
+        roundLabel={
+          isEn
+            ? `Round ${roomState.currentRound} of ${roomState.config.rounds}`
+            : `Ronda ${roomState.currentRound} de ${roomState.config.rounds}`
+        }
+        phaseTitle={isEn ? 'Phase 3 & 4: Design your TV ad poster' : 'Fase 3 y 4: Diseña tu cartel publicitario'}
+        instruction={
+          isEn
+            ? 'Draw your product using shapes, paint bucket, or pasted web images, and add a brand name, slogan, and description.'
+            : 'Dibuja el producto, usa formas, relleno o pega imágenes de internet, y ponle nombre comercial, eslogan y descripción.'
+        }
         phaseEndsAt={roomState.phaseEndsAt}
         clockOffsetMs={clockOffsetMs}
-        progressText={`${readyCount}/${roomState.players.length} carteles enviados`}
+        progressText={
+          isEn
+            ? `${readyCount}/${roomState.players.length} posters sent`
+            : `${readyCount}/${roomState.players.length} carteles enviados`
+        }
       />
 
       {/* Secret Assigned Combo */}
       <section className="grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl border-4 border-[#04134a] bg-[#ffe600] p-4 sm:p-5 text-[#16033a] tele-tv-shadow-sm">
           <p className="inline-block bg-[#04134a] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-[#ffe600] mb-1.5">
-            Problema asignado (secreto)
+            {isEn ? 'Assigned problem (secret)' : 'Problema asignado (secreto)'}
           </p>
           <p className="font-display text-xl sm:text-2xl uppercase leading-tight text-[#16033a]">
             “{phaseData?.assignedProblemText}”
@@ -955,7 +988,7 @@ export function PosterEditorPhase({
         </div>
         <div className="rounded-2xl border-4 border-[#ffe600] bg-[#c80018] p-4 sm:p-5 text-white tele-tv-shadow-sm">
           <p className="inline-block bg-[#ffe600] px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-[#04134a] mb-1.5">
-            Restricción obligatoria (secreta)
+            {isEn ? 'Mandatory constraint (secret)' : 'Restricción obligatoria (secreta)'}
           </p>
           <p className="font-display text-xl sm:text-2xl uppercase leading-tight text-white">
             “{phaseData?.assignedRestrictionText}”
@@ -968,7 +1001,7 @@ export function PosterEditorPhase({
           <div className="mx-auto max-w-md space-y-5 text-center">
             <div className="inline-flex items-center gap-2 font-display text-2xl uppercase text-[#0d9488] animate-tele-slam">
               <CheckCircle2 className="h-7 w-7" />
-              <span>¡Cartel enviado al plató!</span>
+              <span>{isEn ? 'Poster sent to the studio!' : '¡Cartel enviado al plató!'}</span>
             </div>
             <PosterCard
               title={title}
@@ -979,7 +1012,11 @@ export function PosterEditorPhase({
             />
             <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-[#0a2f8f]">
               <Lock className="h-4 w-4" />
-              <span>Esperando a que los demás terminen su anuncio...</span>
+              <span>
+                {isEn
+                  ? 'Waiting for the others to finish their ad...'
+                  : 'Esperando a que los demás terminen su anuncio...'}
+              </span>
             </p>
           </div>
         </section>
@@ -992,13 +1029,13 @@ export function PosterEditorPhase({
               <div className="flex flex-wrap items-center gap-1.5">
                 {(
                   [
-                    { id: 'pencil', label: 'Lápiz', icon: Pencil },
-                    { id: 'eraser', label: 'Borrador', icon: Eraser },
-                    { id: 'fill', label: 'Cubo', icon: PaintBucket },
-                    { id: 'line', label: 'Línea', icon: Slash },
-                    { id: 'rect', label: 'Cuadrado', icon: Square },
-                    { id: 'circle', label: 'Círculo', icon: Circle },
-                    { id: 'text', label: 'Texto', icon: Type },
+                    { id: 'pencil', labelEs: 'Lápiz', labelEn: 'Pencil', icon: Pencil },
+                    { id: 'eraser', labelEs: 'Borrador', labelEn: 'Eraser', icon: Eraser },
+                    { id: 'fill', labelEs: 'Cubo', labelEn: 'Bucket', icon: PaintBucket },
+                    { id: 'line', labelEs: 'Línea', labelEn: 'Line', icon: Slash },
+                    { id: 'rect', labelEs: 'Cuadrado', labelEn: 'Square', icon: Square },
+                    { id: 'circle', labelEs: 'Círculo', labelEn: 'Circle', icon: Circle },
+                    { id: 'text', labelEs: 'Texto', labelEn: 'Text', icon: Type },
                   ] as const
                 ).map((item) => {
                   const Icon = item.icon;
@@ -1017,7 +1054,7 @@ export function PosterEditorPhase({
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" />
-                      <span>{item.label}</span>
+                      <span>{isEn ? item.labelEn : item.labelEs}</span>
                     </button>
                   );
                 })}
@@ -1036,7 +1073,7 @@ export function PosterEditorPhase({
                   }`}
                 >
                   <ImagePlus className="h-3.5 w-3.5" />
-                  <span>Imagen</span>
+                  <span>{isEn ? 'Image' : 'Imagen'}</span>
                 </button>
               </div>
 
@@ -1045,8 +1082,8 @@ export function PosterEditorPhase({
                   type="button"
                   disabled={!canUndo}
                   onClick={handleUndo}
-                  title="Deshacer"
-                  aria-label="Deshacer"
+                  title={isEn ? 'Undo' : 'Deshacer'}
+                  aria-label={isEn ? 'Undo' : 'Deshacer'}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#04134a] bg-white text-[#04134a] disabled:opacity-40 cursor-pointer"
                 >
                   <Undo2 className="h-4 w-4" />
@@ -1055,8 +1092,8 @@ export function PosterEditorPhase({
                   type="button"
                   disabled={!canRedo}
                   onClick={handleRedo}
-                  title="Rehacer"
-                  aria-label="Rehacer"
+                  title={isEn ? 'Redo' : 'Rehacer'}
+                  aria-label={isEn ? 'Redo' : 'Rehacer'}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-[#04134a] bg-white text-[#04134a] disabled:opacity-40 cursor-pointer"
                 >
                   <Redo2 className="h-4 w-4" />
@@ -1071,7 +1108,15 @@ export function PosterEditorPhase({
                   }`}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  <span>{confirmClear ? 'Confirmar' : 'Limpiar'}</span>
+                  <span>
+                    {confirmClear
+                      ? isEn
+                        ? 'Confirm'
+                        : 'Confirmar'
+                      : isEn
+                        ? 'Clear'
+                        : 'Limpiar'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -1081,12 +1126,12 @@ export function PosterEditorPhase({
               <div className="rounded-xl border-2 border-[#04134a] bg-white p-3 space-y-2.5 shadow-sm">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-[#04134a]">
-                    Pegar o cargar imagen de internet
+                    {isEn ? 'Paste or load an image from the web' : 'Pegar o cargar imagen de internet'}
                   </span>
                   <button
                     type="button"
                     onClick={() => setImagePanelOpen(false)}
-                    aria-label="Cerrar panel de imagen"
+                    aria-label={isEn ? 'Close image panel' : 'Cerrar panel de imagen'}
                     className="text-[#04134a] hover:text-[#c80018] cursor-pointer"
                   >
                     <X className="h-4 w-4" />
@@ -1104,7 +1149,11 @@ export function PosterEditorPhase({
                         loadImageIntoOverlay(imageUrlInput);
                       }
                     }}
-                    placeholder="Pega aquí la URL de la imagen (https://...)"
+                    placeholder={
+                      isEn
+                        ? 'Paste image URL here (https://...)'
+                        : 'Pega aquí la URL de la imagen (https://...)'
+                    }
                     className="h-9 flex-1 rounded-lg border-2 border-[#0a2f8f] bg-[#f8fafc] px-3 text-xs font-bold text-[#04134a] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                   <button
@@ -1113,7 +1162,7 @@ export function PosterEditorPhase({
                     onClick={() => loadImageIntoOverlay(imageUrlInput)}
                     className="h-9 rounded-lg border-2 border-[#04134a] bg-[#0a2f8f] px-3.5 text-xs font-extrabold uppercase text-white disabled:opacity-45 cursor-pointer whitespace-nowrap"
                   >
-                    {imageLoading ? 'Cargando...' : 'Cargar URL'}
+                    {imageLoading ? (isEn ? 'Loading...' : 'Cargando...') : isEn ? 'Load URL' : 'Cargar URL'}
                   </button>
                 </div>
 
@@ -1124,7 +1173,7 @@ export function PosterEditorPhase({
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg border-2 border-[#04134a] bg-[#ffe600] px-3 text-xs font-extrabold text-[#04134a] cursor-pointer"
                   >
                     <ClipboardPaste className="h-3.5 w-3.5" />
-                    <span>Pegar imagen copiada (Ctrl+V)</span>
+                    <span>{isEn ? 'Paste copied image (Ctrl+V)' : 'Pegar imagen copiada (Ctrl+V)'}</span>
                   </button>
 
                   <button
@@ -1133,7 +1182,7 @@ export function PosterEditorPhase({
                     className="inline-flex h-8 items-center gap-1.5 rounded-lg border-2 border-[#04134a] bg-[#dfe6f5] px-3 text-xs font-extrabold text-[#04134a] cursor-pointer"
                   >
                     <Upload className="h-3.5 w-3.5" />
-                    <span>Subir archivo</span>
+                    <span>{isEn ? 'Upload file' : 'Subir archivo'}</span>
                   </button>
                   <input
                     ref={fileInputRef}
@@ -1159,7 +1208,7 @@ export function PosterEditorPhase({
                   <button
                     key={swatch}
                     type="button"
-                    aria-label={`Color ${swatch}`}
+                    aria-label={`${isEn ? 'Color' : 'Color'} ${swatch}`}
                     onClick={() => {
                       setColor(swatch);
                       if (tool === 'eraser') setTool('pencil');
@@ -1173,10 +1222,10 @@ export function PosterEditorPhase({
                   />
                 ))}
                 <label
-                  title="Color personalizado"
+                  title={isEn ? 'Custom color' : 'Color personalizado'}
                   className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#04134a] bg-white px-2 text-xs font-bold text-[#04134a] cursor-pointer"
                 >
-                  <span>Más</span>
+                  <span>{isEn ? 'More' : 'Más'}</span>
                   <input
                     type="color"
                     value={color}
@@ -1191,16 +1240,16 @@ export function PosterEditorPhase({
 
               {tool === 'text' ? (
                 <div className="flex items-center gap-2 text-xs font-bold text-[#04134a]">
-                  <span>Tamaño texto:</span>
+                  <span>{isEn ? 'Text size:' : 'Tamaño texto:'}</span>
                   <select
                     value={canvasTextSize}
                     onChange={(e) => setCanvasTextSize(Number(e.target.value))}
                     className="h-9 rounded-lg border-2 border-[#04134a] bg-white px-2 font-bold text-[#04134a]"
                   >
-                    <option value={22}>Pequeño</option>
-                    <option value={32}>Mediano</option>
-                    <option value={46}>Grande</option>
-                    <option value={62}>Titular</option>
+                    <option value={22}>{isEn ? 'Small' : 'Pequeño'}</option>
+                    <option value={32}>{isEn ? 'Medium' : 'Mediano'}</option>
+                    <option value={46}>{isEn ? 'Large' : 'Grande'}</option>
+                    <option value={62}>{isEn ? 'Headline' : 'Titular'}</option>
                   </select>
                 </div>
               ) : (
@@ -1216,7 +1265,7 @@ export function PosterEditorPhase({
                         shapeFilled ? 'bg-[#c80018] text-white' : 'bg-white text-[#04134a]'
                       }`}
                     >
-                      {shapeFilled ? 'Relleno' : 'Contorno'}
+                      {shapeFilled ? (isEn ? 'Filled' : 'Relleno') : isEn ? 'Outline' : 'Contorno'}
                     </button>
                   )}
 
@@ -1233,7 +1282,7 @@ export function PosterEditorPhase({
                             : 'bg-white text-[#334155]'
                         }`}
                       >
-                        {b.label}
+                        {isEn ? b.labelEn : b.labelEs}
                       </button>
                     ))}
                 </div>
@@ -1242,24 +1291,32 @@ export function PosterEditorPhase({
 
             {tool === 'text' && !pendingImage && (
               <p className="rounded-lg border-2 border-[#0d9488] bg-[#e6fffa] px-3 py-2 text-xs font-bold text-[#064e3b]">
-                Haz clic o toca cualquier punto del lienzo para colocar un rótulo dentro del dibujo.
+                {isEn
+                  ? 'Click or tap anywhere on the canvas to place a label inside your drawing.'
+                  : 'Haz clic o toca cualquier punto del lienzo para colocar un rótulo dentro del dibujo.'}
               </p>
             )}
 
             {tool === 'fill' && !pendingImage && (
               <p className="rounded-lg border-2 border-[#0a2f8f] bg-white px-3 py-2 text-xs font-bold text-[#04134a]">
-                Toca cualquier zona cerrada del dibujo para rellenarla con el color elegido.
+                {isEn
+                  ? 'Tap any closed region of the drawing to fill it with the selected color.'
+                  : 'Toca cualquier zona cerrada del dibujo para rellenarla con el color elegido.'}
               </p>
             )}
 
             {pendingImage && (
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#04134a] bg-[#ffe600] px-3 py-2 text-xs font-extrabold text-[#04134a]">
-                <span>Arrastra la imagen para moverla y usa las esquinas para ajustarla:</span>
+                <span>
+                  {isEn
+                    ? 'Drag image to move and use the corners to resize:'
+                    : 'Arrastra la imagen para moverla y usa las esquinas para ajustarla:'}
+                </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => scalePendingImage(0.85)}
-                    aria-label="Reducir imagen"
+                    aria-label={isEn ? 'Shrink image' : 'Reducir imagen'}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#04134a] bg-white text-[#04134a] cursor-pointer"
                   >
                     <Minus className="h-3.5 w-3.5" />
@@ -1267,7 +1324,7 @@ export function PosterEditorPhase({
                   <button
                     type="button"
                     onClick={() => scalePendingImage(1.15)}
-                    aria-label="Agrandar imagen"
+                    aria-label={isEn ? 'Enlarge image' : 'Agrandar imagen'}
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg border-2 border-[#04134a] bg-white text-[#04134a] cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
@@ -1278,7 +1335,7 @@ export function PosterEditorPhase({
                     className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#04134a] bg-[#0d9488] px-3 text-white cursor-pointer"
                   >
                     <Check className="h-3.5 w-3.5" />
-                    <span>Fijar</span>
+                    <span>{isEn ? 'Place' : 'Fijar'}</span>
                   </button>
                   <button
                     type="button"
@@ -1286,7 +1343,7 @@ export function PosterEditorPhase({
                     className="inline-flex h-8 items-center gap-1 rounded-lg border-2 border-[#04134a] bg-[#c80018] px-2.5 text-white cursor-pointer"
                   >
                     <X className="h-3.5 w-3.5" />
-                    <span>Cancelar</span>
+                    <span>{isEn ? 'Cancel' : 'Cancelar'}</span>
                   </button>
                 </div>
               </div>
@@ -1374,7 +1431,7 @@ export function PosterEditorPhase({
                         setPendingTextPos(null);
                       }
                     }}
-                    placeholder="Escribe aquí..."
+                    placeholder={isEn ? 'Type here...' : 'Escribe aquí...'}
                     className="h-9 w-36 rounded-lg border-2 border-[#04134a] bg-white px-2.5 text-sm font-bold text-[#04134a] focus:outline-none"
                   />
                   <button
@@ -1382,7 +1439,7 @@ export function PosterEditorPhase({
                     onClick={handleStampText}
                     className="h-9 rounded-lg border-2 border-[#04134a] bg-[#c80018] px-3 text-xs font-extrabold uppercase text-white cursor-pointer"
                   >
-                    Poner
+                    {isEn ? 'Place' : 'Poner'}
                   </button>
                 </div>
               )}
@@ -1393,7 +1450,7 @@ export function PosterEditorPhase({
           <section className="lg:col-span-5 rounded-2xl border-[6px] border-[#ffe600] tele-card-panel p-5 sm:p-6 tele-tv-shadow space-y-5">
             <div className="flex items-center justify-between border-b-2 border-[#0a2f8f]/20 pb-3">
               <h2 className="font-display text-2xl uppercase text-[#c80018]">
-                Ficha del anuncio
+                {isEn ? 'Ad Copy' : 'Ficha del anuncio'}
               </h2>
               <button
                 type="button"
@@ -1404,7 +1461,15 @@ export function PosterEditorPhase({
                 className="tele-btn tele-btn-chrome inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-extrabold cursor-pointer"
               >
                 <Eye className="h-3.5 w-3.5 text-[#0a2f8f]" />
-                <span>{showPreviewModal ? 'Ocultar vista' : 'Ver cartel'}</span>
+                <span>
+                  {showPreviewModal
+                    ? isEn
+                      ? 'Hide preview'
+                      : 'Ocultar vista'
+                    : isEn
+                      ? 'Preview'
+                      : 'Ver cartel'}
+                </span>
               </button>
             </div>
 
@@ -1423,7 +1488,7 @@ export function PosterEditorPhase({
                   onClick={() => setShowPreviewModal(false)}
                   className="tele-btn tele-btn-blue w-full h-11 rounded-full font-display text-lg uppercase tracking-wide cursor-pointer"
                 >
-                  Volver a editar textos
+                  {isEn ? 'Back to editing' : 'Volver a editar textos'}
                 </button>
               </div>
             ) : (
@@ -1431,7 +1496,7 @@ export function PosterEditorPhase({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label htmlFor="product-title" className="text-sm font-extrabold text-[#04134a]">
-                      Nombre comercial del producto
+                      {isEn ? 'Product brand name' : 'Nombre comercial del producto'}
                     </label>
                     <span className="font-mono text-xs font-bold text-[#0a2f8f]">{title.length}/48</span>
                   </div>
@@ -1442,7 +1507,7 @@ export function PosterEditorPhase({
                     maxLength={48}
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
-                    placeholder="Ej. Dentífrico Reptil-X 3000"
+                    placeholder={isEn ? 'e.g. Gator-Brush 3000' : 'Ej. Dentífrico Reptil-X 3000'}
                     className="h-11 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-3.5 text-base font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
@@ -1450,7 +1515,7 @@ export function PosterEditorPhase({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label htmlFor="product-slogan" className="text-sm font-extrabold text-[#04134a]">
-                      Eslogan publicitario
+                      {isEn ? 'Catchy slogan' : 'Eslogan publicitario'}
                     </label>
                     <span className="font-mono text-xs font-bold text-[#0a2f8f]">{slogan.length}/80</span>
                   </div>
@@ -1460,7 +1525,11 @@ export function PosterEditorPhase({
                     maxLength={80}
                     value={slogan}
                     onChange={(e) => setSlogan(e.target.value)}
-                    placeholder="Ej. ¡Sonrisas jurásicas sin mordiscos!"
+                    placeholder={
+                      isEn
+                        ? 'e.g. Jurassic smiles without the bite!'
+                        : 'Ej. ¡Sonrisas jurásicas sin mordiscos!'
+                    }
                     className="h-11 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-3.5 text-sm font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
@@ -1468,7 +1537,7 @@ export function PosterEditorPhase({
                 <div>
                   <div className="flex items-center justify-between mb-1">
                     <label htmlFor="product-desc" className="text-sm font-extrabold text-[#04134a]">
-                      Breve descripción
+                      {isEn ? 'Short description' : 'Breve descripción'}
                     </label>
                     <span className="font-mono text-xs font-bold text-[#0a2f8f]">{description.length}/160</span>
                   </div>
@@ -1478,7 +1547,11 @@ export function PosterEditorPhase({
                     maxLength={160}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    placeholder="Explica en una frase por qué resuelve el problema cumpliendo la restricción."
+                    placeholder={
+                      isEn
+                        ? 'Explain in one line how it solves the problem while obeying the constraint.'
+                        : 'Explica en una frase por qué resuelve el problema cumpliendo la restricción.'
+                    }
                     className="w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white p-3.5 text-sm font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
@@ -1497,7 +1570,7 @@ export function PosterEditorPhase({
                   className="tele-btn tele-btn-red tele-shine-overlay flex h-14 w-full items-center justify-center gap-2 rounded-full px-6 font-display text-xl tracking-wide uppercase cursor-pointer"
                 >
                   <Send className="h-5 w-5" />
-                  <span>ENVIAR CARTEL TERMINADO</span>
+                  <span>{isEn ? 'SUBMIT FINISHED POSTER' : 'ENVIAR CARTEL TERMINADO'}</span>
                 </button>
               </form>
             )}

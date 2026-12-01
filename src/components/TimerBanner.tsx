@@ -1,5 +1,6 @@
 import { Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useI18n } from '../lib/i18n';
 import { sfx } from '../lib/sound';
 
 interface TimerBannerProps {
@@ -19,6 +20,8 @@ export function TimerBanner({
   clockOffsetMs,
   progressText,
 }: TimerBannerProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const [secondsLeft, setSecondsLeft] = useState<number>(() => {
     if (!phaseEndsAt) return 0;
     return Math.max(0, Math.ceil((phaseEndsAt - (Date.now() + clockOffsetMs)) / 1000));
@@ -58,7 +61,7 @@ export function TimerBanner({
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
             <span className="inline-flex items-center gap-1.5 rounded bg-[#c80018] px-2.5 py-0.5 text-white">
               <span className="h-2 w-2 rounded-full bg-white animate-tele-live-dot" />
-              <span>EN DIRECTO</span>
+              <span>{isEn ? 'LIVE' : 'EN DIRECTO'}</span>
             </span>
             <span className="rounded bg-[#ffe600] px-2.5 py-0.5 font-mono font-extrabold text-[#04134a]">
               {roundLabel}
@@ -85,7 +88,7 @@ export function TimerBanner({
           >
             <span className="text-[10px] font-bold uppercase tracking-widest flex items-center gap-1 opacity-90">
               <Clock className="h-3 w-3" />
-              <span>La oferta termina en</span>
+              <span>{isEn ? 'Offer ends in' : 'La oferta termina en'}</span>
             </span>
             <span className="font-display text-4xl sm:text-5xl tabular-nums leading-none mt-0.5">
               {formattedTime}

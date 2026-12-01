@@ -1,6 +1,8 @@
 import { ArrowRight, PlusCircle, Tv, Users } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { useI18n } from '../lib/i18n';
 import { sfx } from '../lib/sound';
+import { TeletiendaStageArt } from './TeletiendaStageArt';
 
 interface HomeScreenProps {
   initialRoomCode?: string;
@@ -17,6 +19,8 @@ export function HomeScreen({
   onCreateRoom,
   onJoinRoom,
 }: HomeScreenProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const [playerName, setPlayerName] = useState('');
   const [roomCode, setRoomCode] = useState(initialRoomCode);
   const [mode, setMode] = useState<'join' | 'create'>(initialRoomCode ? 'join' : 'create');
@@ -31,6 +35,52 @@ export function HomeScreen({
     }
   };
 
+  const steps = isEn
+    ? [
+        {
+          num: '01',
+          step: 'Problems & Twists',
+          desc: 'Each player invents an absurd situation and then adds an impossible constraint to someone else’s problem.',
+        },
+        {
+          num: '02',
+          step: 'Product Poster',
+          desc: 'Receive a secret combo and design a product using the drawing studio, brand name, and slogan.',
+        },
+        {
+          num: '03',
+          step: 'Live Pitch',
+          desc: 'Sell your invention live to the room before the TV studio countdown hits zero.',
+        },
+        {
+          num: '04',
+          step: 'Million-Dollar Bid',
+          desc: 'Invest all your fake budget into rival products and find out who wins the grand finale.',
+        },
+      ]
+    : [
+        {
+          num: '01',
+          step: 'Problemas y trabas',
+          desc: 'Cada jugador inventa una situación absurda y luego añade una restricción imposible al problema de otro.',
+        },
+        {
+          num: '02',
+          step: 'Cartel publicitario',
+          desc: 'Recibe un combo secreto y diseña un producto con el editor de dibujo, nombre comercial y eslogan.',
+        },
+        {
+          num: '03',
+          step: 'Defensa en directo',
+          desc: 'Presenta tu invento ante todos antes de que se agote el cronómetro del plató.',
+        },
+        {
+          num: '04',
+          step: 'Lluvia de millones',
+          desc: 'Reparte todo tu presupuesto entre los mejores inventos rivales y descubre quién arrasa en la revelación final.',
+        },
+      ];
+
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-10 space-y-10">
       <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
@@ -38,40 +88,66 @@ export function HomeScreen({
         <section className="lg:col-span-7 flex flex-col gap-5">
           <div className="self-start inline-flex items-center gap-2 bg-[#c80018] px-4 py-2 text-sm sm:text-lg font-bold italic uppercase tracking-wide text-white shadow-lg animate-tele-ribbon">
             <Tv className="h-5 w-5 shrink-0" />
-            <span>¿CANSADO DE PROBLEMAS ABSURDOS?</span>
+            <span>{isEn ? 'TIRED OF ABSURD PROBLEMS?' : '¿CANSADO DE PROBLEMAS ABSURDOS?'}</span>
           </div>
 
           <h1 className="font-display text-5xl sm:text-7xl lg:text-[84px] font-normal uppercase leading-[0.95] text-[#ffe600] tele-title-shadow animate-tele-hero">
-            PRODUCTO
-            <br />
-            IMPOSIBLE
+            {isEn ? (
+              <>
+                IMPOSSIBLE
+                <br />
+                PRODUCT
+              </>
+            ) : (
+              <>
+                PRODUCTO
+                <br />
+                IMPOSIBLE
+              </>
+            )}
           </h1>
 
           <p className="text-lg sm:text-xl text-white max-w-xl leading-relaxed font-normal">
-            ¡Inventa soluciones disparatadas, dibuja su cartel publicitario en directo y véndelas
-            al mejor postor!{' '}
-            <strong className="text-[#ffe600] underline decoration-[#c80018] decoration-4 underline-offset-4">
-              Pero espera, ¡aún hay más!
-            </strong>
+            {isEn ? (
+              <>
+                Invent outrageous solutions, draw your TV ad poster live, and pitch them to the
+                highest bidder!{' '}
+                <strong className="text-[#ffe600] underline decoration-[#c80018] decoration-4 underline-offset-4">
+                  But wait, there’s more!
+                </strong>
+              </>
+            ) : (
+              <>
+                ¡Inventa soluciones disparatadas, dibuja su cartel publicitario en directo y
+                véndelas al mejor postor!{' '}
+                <strong className="text-[#ffe600] underline decoration-[#c80018] decoration-4 underline-offset-4">
+                  Pero espera, ¡aún hay más!
+                </strong>
+              </>
+            )}
           </p>
 
           <div className="flex flex-wrap items-center gap-5 pt-1">
             <div className="h-28 w-28 sm:h-32 sm:w-32 shrink-0 flex items-center justify-center text-center bg-[#ffe600] text-[#04134a] font-display text-2xl sm:text-3xl leading-none tele-starburst animate-tele-starburst shadow-lg">
-              <span>¡GRATIS!</span>
+              <span>{isEn ? 'FREE!' : '¡GRATIS!'}</span>
             </div>
 
             <div className="space-y-1.5 text-sm sm:text-base font-bold text-white">
               <p className="flex items-center gap-2">
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ffe600]" />
-                <span>Sin registros · Sin descargas</span>
+                <span>{isEn ? 'No sign-ups · No downloads' : 'Sin registros · Sin descargas'}</span>
               </p>
               <p className="flex items-center gap-2">
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#ffe600]" />
-                <span>Hasta 12 concursantes en directo</span>
+                <span>{isEn ? 'Up to 12 live contestants' : 'Hasta 12 concursantes en directo'}</span>
               </p>
               <p className="flex items-center gap-2 text-[#ffe600]">
                 <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#c80018]" />
-                <span>¡Juega desde móvil, tablet u ordenador!</span>
+                <span>
+                  {isEn
+                    ? 'Play on mobile, tablet, or desktop!'
+                    : '¡Juega desde móvil, tablet u ordenador!'}
+                </span>
               </p>
             </div>
           </div>
@@ -80,16 +156,13 @@ export function HomeScreen({
             <div className="flex items-center justify-between bg-[#04134a] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#ffe600] border-b-2 border-[#c9d2e3]">
               <span className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-[#c80018] animate-tele-live-dot" />
-                <span>PLATÓ CENTRAL · EMISIÓN ESPECIAL</span>
+                <span>
+                  {isEn ? 'CENTRAL STUDIO · SPECIAL BROADCAST' : 'PLATÓ CENTRAL · EMISIÓN ESPECIAL'}
+                </span>
               </span>
-              <span>CANAL IMPOSIBLE</span>
+              <span>{isEn ? 'IMPOSSIBLE TV' : 'CANAL IMPOSIBLE'}</span>
             </div>
-            <img
-              src="/src/assets/images/hero_invention_studio_1795276059510.jpg"
-              alt="Escenario retro de televisión del concurso Producto Imposible"
-              className="h-52 w-full object-cover sm:h-60"
-              referrerPolicy="no-referrer"
-            />
+            <TeletiendaStageArt />
           </div>
         </section>
 
@@ -98,10 +171,12 @@ export function HomeScreen({
           <div className="space-y-5">
             <div className="text-center space-y-1">
               <h2 className="font-display text-4xl sm:text-5xl font-normal uppercase text-[#c80018] leading-none animate-tele-slam">
-                ¡ENTRA YA!
+                {isEn ? 'JOIN NOW!' : '¡ENTRA YA!'}
               </h2>
               <p className="text-sm font-bold text-[#0a2f8f]">
-                Elige tu nombre artístico para abrir sala o entrar con código.
+                {isEn
+                  ? 'Pick your stage name to open a room or join with a code.'
+                  : 'Elige tu nombre artístico para abrir sala o entrar con código.'}
               </p>
             </div>
 
@@ -119,7 +194,7 @@ export function HomeScreen({
                 }`}
               >
                 <PlusCircle className="h-4 w-4 shrink-0" />
-                <span>Crear partida</span>
+                <span>{isEn ? 'Create room' : 'Crear partida'}</span>
               </button>
               <button
                 type="button"
@@ -134,7 +209,7 @@ export function HomeScreen({
                 }`}
               >
                 <Users className="h-4 w-4 shrink-0" />
-                <span>Unirse a partida</span>
+                <span>{isEn ? 'Join room' : 'Unirse a partida'}</span>
               </button>
             </div>
 
@@ -144,7 +219,7 @@ export function HomeScreen({
                   htmlFor="player-name"
                   className="block text-sm font-bold text-[#04134a] mb-1.5"
                 >
-                  Tu nombre de concursante
+                  {isEn ? 'Your contestant name' : 'Tu nombre de concursante'}
                 </label>
                 <input
                   id="player-name"
@@ -154,7 +229,7 @@ export function HomeScreen({
                   maxLength={20}
                   value={playerName}
                   onChange={(e) => setPlayerName(e.target.value)}
-                  placeholder="Ej. Laura, Don Invento..."
+                  placeholder={isEn ? 'e.g. Laura, Dr. Gizmo...' : 'Ej. Laura, Don Invento...'}
                   className="h-12 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-4 text-base font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                 />
               </div>
@@ -165,7 +240,7 @@ export function HomeScreen({
                     htmlFor="room-code"
                     className="block text-sm font-bold text-[#04134a] mb-1.5"
                   >
-                    Código de sala
+                    {isEn ? 'Room code' : 'Código de sala'}
                   </label>
                   <input
                     id="room-code"
@@ -175,7 +250,7 @@ export function HomeScreen({
                     maxLength={8}
                     value={roomCode}
                     onChange={(e) => setRoomCode(e.target.value.toUpperCase())}
-                    placeholder="Ej. X7K9P2"
+                    placeholder={isEn ? 'e.g. X7K9P2' : 'Ej. X7K9P2'}
                     className="h-12 w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white px-4 font-mono text-lg font-extrabold tracking-widest uppercase text-[#c80018] placeholder:text-[#64748b] placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-[#c80018]"
                   />
                 </div>
@@ -199,69 +274,80 @@ export function HomeScreen({
               >
                 <span>
                   {loading
-                    ? 'CONECTANDO...'
+                    ? isEn
+                      ? 'CONNECTING...'
+                      : 'CONECTANDO...'
                     : mode === 'create'
-                      ? 'CREAR PARTIDA'
-                      : 'UNIRME A LA SALA'}
+                      ? isEn
+                        ? 'CREATE ROOM'
+                        : 'CREAR PARTIDA'
+                      : isEn
+                        ? 'JOIN ROOM'
+                        : 'UNIRME A LA SALA'}
                 </span>
                 <ArrowRight className="h-6 w-6 shrink-0" />
               </button>
 
               <p className="text-xs text-[#334155] leading-relaxed">
-                Al crear o unirte a una sala aceptas las{' '}
-                <a
-                  href="/?legal=condiciones"
-                  target="_blank"
-                  className="font-bold text-[#0a2f8f] underline hover:text-[#c80018]"
-                >
-                  condiciones de uso
-                </a>
-                . Tu nombre y tus creaciones los verán los demás jugadores; no incluyas datos
-                personales reales.{' '}
-                <a
-                  href="/?legal=privacidad"
-                  target="_blank"
-                  className="font-bold text-[#0a2f8f] underline hover:text-[#c80018]"
-                >
-                  Privacidad
-                </a>
-                .
+                {isEn ? (
+                  <>
+                    By creating or joining a room you accept the{' '}
+                    <a
+                      href="/?legal=condiciones"
+                      target="_blank"
+                      className="font-bold text-[#0a2f8f] underline hover:text-[#c80018]"
+                    >
+                      terms of use
+                    </a>
+                    . Other players see your name and creations; do not include real personal data.{' '}
+                    <a
+                      href="/?legal=privacidad"
+                      target="_blank"
+                      className="font-bold text-[#0a2f8f] underline hover:text-[#c80018]"
+                    >
+                      Privacy
+                    </a>
+                    .
+                  </>
+                ) : (
+                  <>
+                    Al crear o unirte a una sala aceptas las{' '}
+                    <a
+                      href="/?legal=condiciones"
+                      target="_blank"
+                      className="font-bold text-[#0a2f8f] underline hover:text-[#c80018]"
+                    >
+                      condiciones de uso
+                    </a>
+                    . Tu nombre y tus creaciones los verán los demás jugadores; no incluyas datos
+                    personales reales.{' '}
+                    <a
+                      href="/?legal=privacidad"
+                      target="_blank"
+                      className="font-bold text-[#0a2f8f] underline hover:text-[#c80018]"
+                    >
+                      Privacidad
+                    </a>
+                    .
+                  </>
+                )}
               </p>
             </form>
           </div>
 
           <div className="mt-5 border-t-2 border-[#0a2f8f]/15 pt-3 text-center text-xs font-bold text-[#0a2f8f]">
-            ¡OFERTA LIMITADA! Comparte el código y empieza en segundos.
+            {isEn
+              ? 'LIMITED OFFER! Share the code and start in seconds.'
+              : '¡OFERTA LIMITADA! Comparte el código y empieza en segundos.'}
           </div>
         </section>
       </div>
 
       {/* 4-Step Teletienda Guide */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          {
-            num: '01',
-            step: 'Problemas y trabas',
-            desc: 'Cada jugador inventa una situación absurda y luego añade una restricción imposible al problema de otro.',
-          },
-          {
-            num: '02',
-            step: 'Cartel publicitario',
-            desc: 'Recibe un combo secreto y diseña un producto con el editor de dibujo, nombre comercial y eslogan.',
-          },
-          {
-            num: '03',
-            step: 'Defensa en directo',
-            desc: 'Presenta tu invento ante todos antes de que se agote el cronómetro del plató.',
-          },
-          {
-            num: '04',
-            step: 'Lluvia de millones',
-            desc: 'Reparte todo tu presupuesto entre los mejores inventos rivales y descubre quién arrasa en la revelación final.',
-          },
-        ].map((item) => (
+        {steps.map((item) => (
           <div
-            key={item.step}
+            key={item.num}
             className="rounded-2xl border-4 border-[#c9d2e3] tele-card-panel p-5 tele-tv-shadow-sm flex flex-col gap-2"
           >
             <div className="flex items-center gap-2.5">

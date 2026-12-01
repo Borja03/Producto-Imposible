@@ -1,7 +1,8 @@
 import { CheckCircle2, Lock, ShieldAlert, Send } from 'lucide-react';
 import { useEffect, useState, type FormEvent } from 'react';
-import type { ClientRoomState } from '../types/game';
+import { useI18n } from '../lib/i18n';
 import { sfx } from '../lib/sound';
+import type { ClientRoomState } from '../types/game';
 import { PlayerProgressStrip } from './PlayerProgressStrip';
 import { TimerBanner } from './TimerBanner';
 
@@ -20,6 +21,8 @@ export function WriteRestrictionPhase({
   onDraftChange,
   onSubmit,
 }: WriteRestrictionPhaseProps) {
+  const { lang } = useI18n();
+  const isEn = lang === 'en';
   const phaseData = roomState.restrictionPhase;
   const maxLen = roomState.config.maxTextLength;
   const [text, setText] = useState(phaseData?.myText || phaseData?.myDraft || '');
@@ -50,17 +53,29 @@ export function WriteRestrictionPhase({
   return (
     <main className="mx-auto max-w-4xl px-4 py-6 sm:px-6 space-y-6">
       <TimerBanner
-        roundLabel={`Ronda ${roomState.currentRound} de ${roomState.config.rounds}`}
-        phaseTitle="Fase 2: Añade una restricción"
-        instruction="Has recibido un problema anónimo. Escribe UNA única traba o condición obligatoria que deberá cumplir quien diseñe el invento. No podrás editarla después de enviarla."
+        roundLabel={
+          isEn
+            ? `Round ${roomState.currentRound} of ${roomState.config.rounds}`
+            : `Ronda ${roomState.currentRound} de ${roomState.config.rounds}`
+        }
+        phaseTitle={isEn ? 'Phase 2: Add a constraint' : 'Fase 2: Añade una restricción'}
+        instruction={
+          isEn
+            ? 'You received an anonymous problem. Write ONE mandatory twist or limitation the inventor must follow. It cannot be edited once sent.'
+            : 'Has recibido un problema anónimo. Escribe UNA única traba o condición obligatoria que deberá cumplir quien diseñe el invento. No podrás editarla después de enviarla.'
+        }
         phaseEndsAt={roomState.phaseEndsAt}
         clockOffsetMs={clockOffsetMs}
-        progressText={`${readyCount}/${roomState.players.length} enviados`}
+        progressText={
+          isEn
+            ? `${readyCount}/${roomState.players.length} submitted`
+            : `${readyCount}/${roomState.players.length} enviados`
+        }
       />
 
       <section className="rounded-2xl border-4 border-[#04134a] bg-[#ffe600] p-6 text-[#04134a] tele-tv-shadow">
         <div className="inline-block bg-[#c80018] px-3 py-1 text-xs font-bold uppercase tracking-wider text-white animate-tele-ribbon mb-2">
-          PROBLEMA ANÓNIMO ASIGNADO
+          {isEn ? 'ASSIGNED ANONYMOUS PROBLEM' : 'PROBLEMA ANÓNIMO ASIGNADO'}
         </div>
         <p className="font-display text-2xl sm:text-4xl uppercase leading-tight text-[#16033a] animate-tele-slam">
           “{phaseData?.assignedProblemText}”
@@ -74,14 +89,18 @@ export function WriteRestrictionPhase({
               <CheckCircle2 className="h-7 w-7" />
             </div>
             <h2 className="font-display text-3xl uppercase text-[#04134a] animate-tele-slam">
-              ¡Restricción bloqueada y enviada!
+              {isEn ? 'Constraint locked & sent!' : '¡Restricción bloqueada y enviada!'}
             </h2>
             <div className="mx-auto max-w-xl rounded-xl border-[3px] border-[#0a2f8f] bg-white p-4 text-lg font-bold text-[#04134a]">
               “{text}”
             </div>
             <p className="text-sm font-bold text-[#0a2f8f] flex items-center justify-center gap-1.5">
               <Lock className="h-4 w-4" />
-              <span>Esperando a que los demás envíen su restricción para sortear los inventos...</span>
+              <span>
+                {isEn
+                  ? 'Waiting for the others to submit their constraint so inventions can be drawn...'
+                  : 'Esperando a que los demás envíen su restricción para sortear los inventos...'}
+              </span>
             </p>
           </div>
         ) : (
@@ -89,7 +108,9 @@ export function WriteRestrictionPhase({
             <div>
               <div className="flex items-center justify-between mb-2">
                 <label htmlFor="restriction-input" className="text-sm font-extrabold uppercase text-[#04134a]">
-                  Tu restricción obligatoria para este problema
+                  {isEn
+                    ? 'Your mandatory constraint for this problem'
+                    : 'Tu restricción obligatoria para este problema'}
                 </label>
                 <span className="rounded bg-[#04134a] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-[#ffe600]">
                   {text.length} / {maxLen}
@@ -102,7 +123,11 @@ export function WriteRestrictionPhase({
                 required
                 value={text}
                 onChange={(e) => setText(e.target.value)}
-                placeholder="Ej. No puede usar electricidad / Tiene que caber en un bolsillo / Debe ser completamente invisible..."
+                placeholder={
+                  isEn
+                    ? 'e.g. Cannot use electricity / Must fit in a pocket / Must be completely invisible...'
+                    : 'Ej. No puede usar electricidad / Tiene que caber en un bolsillo / Debe ser completamente invisible...'
+                }
                 className="w-full rounded-xl border-[3px] border-[#0a2f8f] bg-white p-4 text-lg font-bold text-[#04134a] placeholder:text-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#c80018]"
               />
             </div>
@@ -119,14 +144,18 @@ export function WriteRestrictionPhase({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="flex items-center gap-1.5 text-xs font-bold text-[#0a2f8f]">
                 <ShieldAlert className="h-4 w-4 text-[#c80018] shrink-0" />
-                <span>Una vez enviada no se puede modificar.</span>
+                <span>
+                  {isEn
+                    ? 'Once submitted, it cannot be changed.'
+                    : 'Una vez enviada no se puede modificar.'}
+                </span>
               </p>
               <button
                 type="submit"
                 className="tele-btn tele-btn-red tele-shine-overlay inline-flex h-13 items-center justify-center gap-2 rounded-full px-7 font-display text-xl tracking-wide uppercase cursor-pointer whitespace-nowrap"
               >
                 <Send className="h-4 w-4" />
-                <span>ENVIAR RESTRICCIÓN</span>
+                <span>{isEn ? 'SUBMIT CONSTRAINT' : 'ENVIAR RESTRICCIÓN'}</span>
               </button>
             </div>
           </form>
